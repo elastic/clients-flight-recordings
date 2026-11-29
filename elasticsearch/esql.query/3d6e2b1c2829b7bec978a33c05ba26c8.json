@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/160_union_types.yml",
+  "name": "load two indexes, convert a keyword and an ip with leading zeros",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM leading_zeros_* METADATA _index | EVAL x = TO_IP(addr, {\"leading_zeros\": \"decimal\"}) | SORT _index ASC | KEEP _index, x"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 29 Nov 2026 11:04:47 GMT",
+      "took-nanos": "13538079",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-409490979f86a6c37ed6e209759fc9542542cf23 \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 27,
+      "columns": [
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "x",
+          "type": "ip"
+        }
+      ],
+      "completion_time_in_millis": 1795950287951,
+      "cpu_nanos": 4338396,
+      "documents_found": 2,
+      "driver_nanos": 4450993,
+      "expiration_time_in_millis": 1796382287846,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 22,
+      "search_cpu_nanos": 5733686,
+      "search_load_nanos": 6722504,
+      "search_waiting_nanos": 189705,
+      "start_time_in_millis": 1795950287938,
+      "took": 13,
+      "values": [
+        [
+          "leading_zeros_ip",
+          "10.0.0.1"
+        ],
+        [
+          "leading_zeros_keyword",
+          "1.1.10.1"
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/62_extra_enrich.yml",
+  "name": "movies",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM esql-movie-logs-* |\nWHERE kubernetes.pod.name LIKE \"*python*\" |\nWHERE message LIKE \"Added*\" |\nKEEP @timestamp, message |\nGROK message \"%{NUMBER:id}\" |\nSTATS total = count(id) BY id |\nENRICH movies ON id |\nSORT total DESC, title ASC |\nKEEP total, title |\nLIMIT 10\n"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 29 Nov 2026 11:17:37 GMT",
+      "took-nanos": "95963220",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 7673,
+      "columns": [
+        {
+          "name": "total",
+          "type": "long"
+        },
+        {
+          "name": "title",
+          "type": "text"
+        }
+      ],
+      "completion_time_in_millis": 1795951057116,
+      "cpu_nanos": 3637093,
+      "documents_found": 10,
+      "driver_nanos": 3488171,
+      "expiration_time_in_millis": 1796383056993,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 100,
+      "search_cpu_nanos": 11088218,
+      "search_load_nanos": 11541474,
+      "search_waiting_nanos": 175732,
+      "start_time_in_millis": 1795951057021,
+      "took": 95,
+      "values": [
+        [
+          1,
+          "Billy Elliot"
+        ],
+        [
+          1,
+          "Brokeback Mountain"
+        ],
+        [
+          1,
+          "Forrest Gump"
+        ],
+        [
+          1,
+          "Metropolis"
+        ],
+        [
+          1,
+          "Paradise Now"
+        ],
+        [
+          1,
+          "Spirited Away"
+        ],
+        [
+          1,
+          "The Lord of the Rings: The Return of the King"
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          1,
+          null
+        ],
+        [
+          1,
+          null
+        ]
+      ],
+      "values_loaded": 20
+    },
+    "statusCode": 200
+  }
+}

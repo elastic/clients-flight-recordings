@@ -1,0 +1,72 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "A column of the query named _doc does not replace the document NESTED_EXPAND reads",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM nested_expand | EVAL _doc = CONCAT(id, \"-user\"), `$$nested_expand$_doc` = CONCAT(id, \"-other\") | NESTED_EXPAND items | KEEP _doc, `$$nested_expand$_doc`, items.qty | SORT items.qty | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 29 Nov 2026 11:11:30 GMT",
+      "took-nanos": "12391396",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 30,
+      "columns": [
+        {
+          "name": "_doc",
+          "type": "keyword"
+        },
+        {
+          "name": "$$nested_expand$_doc",
+          "type": "keyword"
+        },
+        {
+          "name": "items.qty",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1795950690092,
+      "cpu_nanos": 1059261,
+      "documents_found": 2,
+      "driver_nanos": 965443,
+      "expiration_time_in_millis": 1796382689938,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 28,
+      "search_cpu_nanos": 2332710,
+      "search_load_nanos": 2864503,
+      "search_waiting_nanos": 4419590,
+      "start_time_in_millis": 1795950690080,
+      "took": 12,
+      "values": [
+        [
+          "1-user",
+          "1-other",
+          1
+        ],
+        [
+          "1-user",
+          "1-other",
+          2
+        ],
+        [
+          "2-user",
+          "2-other",
+          null
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}
