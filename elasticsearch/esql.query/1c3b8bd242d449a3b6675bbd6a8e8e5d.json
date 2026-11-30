@@ -1,0 +1,87 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/26_aggs_bucket.yml",
+  "name": "BUCKET column metadata coexists with approximation metadata",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET approximation={\"rows\":10000}; SET column_metadata=true; FROM test_dates | STATS c=COUNT(*) BY bucket=BUCKET(date, 1 month)"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 30 Nov 2026 11:07:14 GMT",
+      "took-nanos": "52744745",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.6.0-e9602ad30607b8cafa079dffff4828d2f62bbc7a \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "approximation_applied": false,
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "c",
+          "type": "long"
+        },
+        {
+          "_meta": {
+            "bucket": {
+              "interval": 1,
+              "unit": "month"
+            }
+          },
+          "name": "bucket",
+          "type": "date"
+        },
+        {
+          "_meta": {
+            "approximation": {
+              "column": "c",
+              "type": "confidence_interval"
+            }
+          },
+          "name": "_approximation_confidence_interval(c)",
+          "type": "long"
+        },
+        {
+          "_meta": {
+            "approximation": {
+              "column": "c",
+              "type": "certified"
+            }
+          },
+          "name": "_approximation_certified(c)",
+          "type": "boolean"
+        }
+      ],
+      "completion_time_in_millis": 1796036834290,
+      "cpu_nanos": 2267872,
+      "documents_found": 2,
+      "driver_nanos": 2058915,
+      "expiration_time_in_millis": 1796468834247,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 18,
+      "start_time_in_millis": 1796036834238,
+      "took": 52,
+      "values": [
+        [
+          1,
+          "1985-07-01T00:00:00.000Z",
+          [
+            1,
+            1
+          ],
+          true
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}
