@@ -1,0 +1,72 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/281_unmapped_load_subqueries_views.yml",
+  "name": "loading an unmapped field in a subquery does not cross-pollinate a sibling view",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load\"; FROM v_plain_a, (FROM idx2 METADATA _index | KEEP id, color, note, _index) | KEEP id, note, _index | SORT id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 30 Nov 2026 11:09:59 GMT",
+      "took-nanos": "14714658",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 102,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer"
+        },
+        {
+          "name": "note",
+          "type": "keyword"
+        },
+        {
+          "name": "_index",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796036999403,
+      "cpu_nanos": 1634848,
+      "documents_found": 3,
+      "driver_nanos": 3024009,
+      "expiration_time_in_millis": 1796468999276,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 23,
+      "search_cpu_nanos": 2781773,
+      "search_load_nanos": 4735936,
+      "search_waiting_nanos": 91290,
+      "start_time_in_millis": 1796036999389,
+      "took": 14,
+      "values": [
+        [
+          1,
+          null,
+          "idx1"
+        ],
+        [
+          2,
+          null,
+          "idx1"
+        ],
+        [
+          3,
+          "n3",
+          "idx2"
+        ]
+      ],
+      "values_loaded": 10
+    },
+    "statusCode": 200
+  }
+}

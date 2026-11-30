@@ -1,0 +1,68 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/95_eql_source_command.yml",
+  "name": "A mapped field named like a sequence column is shadowed by it",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "EQL eql_join_keys \"sequence by pid [process where true] [network where true]\" METADATA _source WITH {\"size\": 1} | EVAL mapped = JSON_EXTRACT(_source, \"join_keys\") | KEEP _sequence_stage, join_keys, mapped | SORT _sequence_stage"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 30 Nov 2026 11:17:58 GMT",
+      "took-nanos": "15686877",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-957ce24251d8ee6cd3ce0640b70e1fac2e72d7a6 \"No limit defined, adding default limit of [1000]\", 299 Elasticsearch-9.7.0-957ce24251d8ee6cd3ce0640b70e1fac2e72d7a6 \"Line 1:1: Mapped field [join_keys] is shadowed by the EQL command's column of the same name; read it with FROM, or with JSON_EXTRACT on METADATA _source if the document stores it\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_sequence_stage",
+          "type": "integer"
+        },
+        {
+          "name": "join_keys",
+          "type": "keyword"
+        },
+        {
+          "name": "mapped",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796037478463,
+      "cpu_nanos": 4384278,
+      "documents_found": 0,
+      "driver_nanos": 5570695,
+      "expiration_time_in_millis": 1796469478426,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 6,
+      "search_cpu_nanos": 0,
+      "search_load_nanos": 0,
+      "search_waiting_nanos": 0,
+      "start_time_in_millis": 1796037478448,
+      "took": 15,
+      "values": [
+        [
+          0,
+          "1",
+          "mapped-p1"
+        ],
+        [
+          1,
+          "1",
+          "mapped-n1"
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}

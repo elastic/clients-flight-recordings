@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/315_unmapped_load_all_column_name_collisions.yml",
+  "name": "a column named _unmapped_fields by EVAL replaces the discovered fields",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM la_name | EVAL _unmapped_fields = \"mine\" | SORT id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 30 Nov 2026 11:14:27 GMT",
+      "took-nanos": "12785846",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-957ce24251d8ee6cd3ce0640b70e1fac2e72d7a6 \"The query has a column named [_unmapped_fields], so the unmapped fields are not returned in a column of that name; rename that column to get them\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 4,
+      "columns": [
+        {
+          "name": "id",
+          "type": "long"
+        },
+        {
+          "name": "_unmapped_fields",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796037267170,
+      "cpu_nanos": 1061472,
+      "documents_found": 2,
+      "driver_nanos": 934464,
+      "expiration_time_in_millis": 1796469267083,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 18,
+      "search_cpu_nanos": 1887392,
+      "search_load_nanos": 2452566,
+      "search_waiting_nanos": 123445,
+      "start_time_in_millis": 1796037267158,
+      "took": 12,
+      "values": [
+        [
+          1,
+          "mine"
+        ],
+        [
+          2,
+          "mine"
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}

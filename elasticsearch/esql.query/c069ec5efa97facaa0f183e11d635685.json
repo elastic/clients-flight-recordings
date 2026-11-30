@@ -1,0 +1,70 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/316_unmapped_load_all_flattened_type_conflict.yml",
+  "name": "a flattened field in conflict with a keyword field is unsupported under load_all",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM tc_flat,tc_keyword,tc_unmapped | KEEP id, bar | SORT id | LIMIT 100"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 30 Nov 2026 11:14:28 GMT",
+      "took-nanos": "7979172",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 12,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "bar",
+          "original_types": [
+            "flattened",
+            "keyword"
+          ],
+          "suggested_cast": "keyword",
+          "type": "unsupported"
+        }
+      ],
+      "completion_time_in_millis": 1796037268828,
+      "cpu_nanos": 1281226,
+      "documents_found": 3,
+      "driver_nanos": 1124689,
+      "expiration_time_in_millis": 1796469268684,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 30,
+      "search_cpu_nanos": 2242433,
+      "search_load_nanos": 2846971,
+      "search_waiting_nanos": 610291,
+      "start_time_in_millis": 1796037268821,
+      "took": 7,
+      "values": [
+        [
+          "a",
+          null
+        ],
+        [
+          "b",
+          null
+        ],
+        [
+          "c",
+          null
+        ]
+      ],
+      "values_loaded": 3
+    },
+    "statusCode": 200
+  }
+}
