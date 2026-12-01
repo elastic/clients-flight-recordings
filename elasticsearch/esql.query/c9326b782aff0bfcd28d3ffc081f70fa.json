@@ -1,0 +1,70 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/319_unmapped_load_all_fillnull.yml",
+  "name": "FILLNULL ON * after a subquery whose branch fills a late-loaded column",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM la_fill_source, (FROM la_fill_source | FILLNULL DEFAULT ON *) | KEEP id, no_such | SORT id, no_such | FILLNULL \"none\" ON * | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 11:23:50 GMT",
+      "took-nanos": "13028754",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-a1f1abbd4b037e11e543396fda4336795282cdd5 \"Line 1:140: [FILLNULL] the fill value could not be applied to the following fields, which were left unchanged: [id]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 272,
+      "columns": [
+        {
+          "name": "id",
+          "type": "long"
+        },
+        {
+          "name": "no_such",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796124230385,
+      "cpu_nanos": 1790034,
+      "documents_found": 4,
+      "driver_nanos": 1619271,
+      "expiration_time_in_millis": 1796556230296,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 40,
+      "search_cpu_nanos": 2991254,
+      "search_load_nanos": 3481303,
+      "search_waiting_nanos": 225937,
+      "start_time_in_millis": 1796124230372,
+      "took": 13,
+      "values": [
+        [
+          1,
+          ""
+        ],
+        [
+          1,
+          "none"
+        ],
+        [
+          2,
+          ""
+        ],
+        [
+          2,
+          "none"
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}

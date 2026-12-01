@@ -1,0 +1,56 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/264_unmapped_fields_resolved_by_shard.yml",
+  "name": "fillnull fills what the filter after it reads under load_all",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load_all\"; FROM mapped,unmapped,strict METADATA _id | FILLNULL \"none\" ON k | WHERE k == \"none\" | STATS ids = VALUES(_id) | EVAL ids = MV_SORT(ids) | LIMIT 1"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 11:15:54 GMT",
+      "took-nanos": "17302298",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 284,
+      "columns": [
+        {
+          "name": "ids",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796123754510,
+      "cpu_nanos": 3027484,
+      "documents_found": 7,
+      "driver_nanos": 2824042,
+      "expiration_time_in_millis": 1796555754478,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 37,
+      "search_cpu_nanos": 4609279,
+      "search_load_nanos": 5077516,
+      "search_waiting_nanos": 167271,
+      "start_time_in_millis": 1796123754493,
+      "took": 17,
+      "values": [
+        [
+          [
+            "m3",
+            "s3",
+            "t1"
+          ]
+        ]
+      ],
+      "values_loaded": 7
+    },
+    "statusCode": 200
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_fillnull.yml",
+  "name": "fillnull on a union typed field cast to keyword is allowed",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM events_ip,events_keyword,events_extra_keyword | EVAL client_ip = client_ip::keyword | FILLNULL \"missing\" ON client_ip | KEEP event_id, client_ip | SORT event_id | LIMIT 100"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 11:18:15 GMT",
+      "took-nanos": "11977137",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 45,
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "integer"
+        },
+        {
+          "name": "client_ip",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796123895284,
+      "cpu_nanos": 2367819,
+      "documents_found": 4,
+      "driver_nanos": 2152945,
+      "expiration_time_in_millis": 1796555895188,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 44,
+      "search_cpu_nanos": 3830235,
+      "search_load_nanos": 4553118,
+      "search_waiting_nanos": 198982,
+      "start_time_in_millis": 1796123895273,
+      "took": 11,
+      "values": [
+        [
+          1,
+          "10.0.0.1"
+        ],
+        [
+          2,
+          "10.0.0.2"
+        ],
+        [
+          3,
+          "10.0.0.3"
+        ],
+        [
+          4,
+          "missing"
+        ]
+      ],
+      "values_loaded": 7
+    },
+    "statusCode": 200
+  }
+}
