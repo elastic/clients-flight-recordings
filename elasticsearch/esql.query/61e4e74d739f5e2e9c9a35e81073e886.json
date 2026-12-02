@@ -1,0 +1,78 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/230_into.yml",
+  "name": "INTO with collisions keep leaves an existing document and counts the conflict",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "ROW k = [\"a\", \"b\"] | MV_EXPAND k | EVAL _id = k, n = 2 | INTO into-dest WITH {\"collisions\": \"keep\"}"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 02 Dec 2026 11:04:02 GMT",
+      "took-nanos": "17787864",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-31bb99ee1014b41cff28d8df3009d24d728b4d94 \"Line 1:41: Column name [_id] starts with [_], which is reserved for internal columns\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "total",
+          "type": "long"
+        },
+        {
+          "name": "created",
+          "type": "long"
+        },
+        {
+          "name": "updated",
+          "type": "long"
+        },
+        {
+          "name": "version_conflicts",
+          "type": "long"
+        },
+        {
+          "name": "failures",
+          "type": "long"
+        },
+        {
+          "name": "failure_details",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796209442127,
+      "cpu_nanos": 931443,
+      "documents_found": 0,
+      "driver_nanos": 836407,
+      "expiration_time_in_millis": 1796641442034,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 6,
+      "search_cpu_nanos": 0,
+      "search_load_nanos": 0,
+      "search_waiting_nanos": 0,
+      "start_time_in_millis": 1796209442110,
+      "took": 17,
+      "values": [
+        [
+          2,
+          1,
+          0,
+          1,
+          0,
+          null
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}
