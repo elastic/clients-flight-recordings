@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/100_bug_fix.yml",
+  "name": "Coalesce and to_ip functions",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM test | sort emp_no | eval ip = to_ip(coalesce(ip1.keyword, \"255.255.255.255\")) | keep emp_no, ip"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Thu, 03 Dec 2026 11:08:06 GMT",
+      "took-nanos": "132863863",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-4197c0034186f6165a955e614a33d9975ac235a2 \"No limit defined, adding default limit of [1000]\", 299 Elasticsearch-9.7.0-4197c0034186f6165a955e614a33d9975ac235a2 \"Line 1:37: evaluation of [to_ip(coalesce(ip1.keyword, \\\"255.255.255.255\\\"))] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-4197c0034186f6165a955e614a33d9975ac235a2 \"Line 1:37: java.lang.IllegalArgumentException: '127.0' is not an IP string literal.\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "emp_no",
+          "type": "long"
+        },
+        {
+          "name": "ip",
+          "type": "ip"
+        }
+      ],
+      "completion_time_in_millis": 1796296086230,
+      "cpu_nanos": 11443077,
+      "documents_found": 2,
+      "driver_nanos": 11263964,
+      "expiration_time_in_millis": 1796728086153,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 22,
+      "search_cpu_nanos": 25794343,
+      "search_load_nanos": 57508916,
+      "search_waiting_nanos": 266002,
+      "start_time_in_millis": 1796296086098,
+      "took": 132,
+      "values": [
+        [
+          10,
+          null
+        ],
+        [
+          20,
+          "255.255.255.255"
+        ]
+      ],
+      "values_loaded": 3
+    },
+    "statusCode": 200
+  }
+}
