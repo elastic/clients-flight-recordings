@@ -1,0 +1,93 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/319_unmapped_load_all_fillnull.yml",
+  "name": "FILLNULL ON * after a subquery next to a view",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM la_fill_src_view, (FROM la_fill_source METADATA _index | FILLNULL DEFAULT ON *) METADATA _index | KEEP * | EVAL x = other | SORT id, _index | LIMIT 10 | FILLNULL \"nothing\" ON *"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Fri, 04 Dec 2026 11:08:53 GMT",
+      "took-nanos": "16209988",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.6.0-8f9c59aa32cb8e6c14fbc068ee4b9cda90b50054 \"SET unmapped_fields does not affect the contents of a view, so this field is null in its rows; to load it, the view definition must reference it under SET unmapped_fields=\\\"load\\\": [other] in view [la_fill_src_view]\", 299 Elasticsearch-9.6.0-8f9c59aa32cb8e6c14fbc068ee4b9cda90b50054 \"Line 1:191: [FILLNULL] the fill value could not be applied to the following fields, which were left unchanged: [id]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "long"
+        },
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "other",
+          "type": "keyword"
+        },
+        {
+          "name": "_unmapped_fields",
+          "type": "_source"
+        },
+        {
+          "name": "x",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796382533357,
+      "cpu_nanos": 1736704,
+      "documents_found": 4,
+      "driver_nanos": 1576962,
+      "expiration_time_in_millis": 1796814533343,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 52,
+      "start_time_in_millis": 1796382533341,
+      "took": 16,
+      "values": [
+        [
+          1,
+          "la_fill_source",
+          "o",
+          {
+            "_unmapped_fields": "src"
+          },
+          "o"
+        ],
+        [
+          1,
+          "nothing",
+          "nothing",
+          null,
+          "nothing"
+        ],
+        [
+          2,
+          "la_fill_source",
+          "p",
+          null,
+          "p"
+        ],
+        [
+          2,
+          "nothing",
+          "nothing",
+          null,
+          "nothing"
+        ]
+      ],
+      "values_loaded": 9
+    },
+    "statusCode": 200
+  }
+}
