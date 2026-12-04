@@ -1,0 +1,56 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/160_union_types.yml",
+  "name": "load two indexes, convert a keyword and an ip with leading zeros",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM leading_zeros_* METADATA _index | EVAL x = TO_IP(addr, {\"leading_zeros\": \"decimal\"}) | SORT _index ASC | KEEP _index, x"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "took-nanos": "20318048",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.5.8-bef71180ec1dec8cb7a10585578ac9a0f94bf6c7 \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 27,
+      "columns": [
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "x",
+          "type": "ip"
+        }
+      ],
+      "completion_time_in_millis": 1796381718349,
+      "cpu_nanos": 4428615,
+      "documents_found": 2,
+      "expiration_time_in_millis": 1796813718326,
+      "is_partial": false,
+      "read_nanos": 0,
+      "rows_emitted": 22,
+      "start_time_in_millis": 1796381718329,
+      "took": 20,
+      "values": [
+        [
+          "leading_zeros_ip",
+          "10.0.0.1"
+        ],
+        [
+          "leading_zeros_keyword",
+          "1.1.10.1"
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}
