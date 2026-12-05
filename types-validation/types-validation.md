@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.5.8-SNAPSHOT`  
-Elasticsearch build hash: `bef71180ec1dec8cb7a10585578ac9a0f94bf6c7`
+Elasticsearch build hash: `57863d0abc2e312e79e9db55385835f993ca4479`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Elasticsearch build hash: `bef71180ec1dec8cb7a10585578ac9a0f94bf6c7`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `search` | :red_circle: | 3246/3280 | 3280/3280 | stable | undefined |  |
+| `search` | :red_circle: | 3250/3285 | 3285/3285 | stable | undefined |  |
 | `indices.get_mapping` | :red_circle: | 277/277 | 241/277 | stable | undefined |  |
 | `watcher.get_watch` | :red_circle: | 42/42 | 39/42 | stable | undefined |  |
 | `watcher.put_watch` | :red_circle: | 56/60 | 60/60 | stable | undefined |  |
@@ -52,7 +52,7 @@ Elasticsearch build hash: `bef71180ec1dec8cb7a10585578ac9a0f94bf6c7`
 | `snapshot.get_repository` | :red_circle: | 24/24 | 11/24 | stable | undefined |  |
 | `security.get_role` | :red_circle: | 24/24 | 23/24 | stable | undefined |  |
 | `indices.simulate_template` | :red_circle: | 6/6 | 4/6 | stable | undefined |  |
-| **Summary** | :red_circle: | 98.2% | 94.8% | | | |
+| **Summary** | :red_circle: | 98.1% | 94.8% | | | |
 
 </details>
 
@@ -155,7 +155,7 @@ Elasticsearch build hash: `bef71180ec1dec8cb7a10585578ac9a0f94bf6c7`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `bulk` | :green_circle: | 703/703 | 721/721 | stable | undefined |  |
+| `bulk` | :green_circle: | 708/708 | 726/726 | stable | undefined |  |
 | `cancel_reindex` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `capabilities` | :green_circle: | 2/2 | 2/2 | experimental | undefined |  |
 | `clear_scroll` | :green_circle: | 17/17 | 17/17 | stable | undefined |  |
@@ -194,7 +194,7 @@ Elasticsearch build hash: `bef71180ec1dec8cb7a10585578ac9a0f94bf6c7`
 | `render_search_template` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `scripts_painless_execute` | :green_circle: | 4/4 | 4/4 | experimental | undefined |  |
 | `scroll` | :green_circle: | 72/72 | 23/23 | stable | undefined |  |
-| `search` | :red_circle: | 3246/3280 | 3280/3280 | stable | undefined |  |
+| `search` | :red_circle: | 3250/3285 | 3285/3285 | stable | undefined |  |
 | `search_mvt` | :green_circle: | 34/34 | 0/0 | stable | undefined |  |
 | `search_shards` | :green_circle: | 8/8 | 8/8 | stable | undefined |  |
 | `search_template` | :green_circle: | 2/2 | 1/1 | stable | undefined |  |
