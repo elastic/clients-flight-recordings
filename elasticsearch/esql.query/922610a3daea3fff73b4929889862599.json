@@ -1,0 +1,67 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/299_unmapped_load_all_ignored_source_reasons.yml",
+  "name": "LOAD_ALL across two different _ignored_source reasons in one query",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM la_obj_disabled, la_inner_dyn_false METADATA _index | KEEP _index, payload*, inner.unknown* | SORT _index | LIMIT 5"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 06 Dec 2026 11:07:07 GMT",
+      "took-nanos": "9682987",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "_unmapped_fields",
+          "type": "_source"
+        }
+      ],
+      "completion_time_in_millis": 1796555227948,
+      "cpu_nanos": 1726253,
+      "documents_found": 2,
+      "driver_nanos": 1592823,
+      "expiration_time_in_millis": 1796987227851,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 22,
+      "search_cpu_nanos": 2475603,
+      "search_load_nanos": 2980364,
+      "search_waiting_nanos": 149702,
+      "start_time_in_millis": 1796555227939,
+      "took": 9,
+      "values": [
+        [
+          "la_inner_dyn_false",
+          {
+            "inner.unknown": "u"
+          }
+        ],
+        [
+          "la_obj_disabled",
+          {
+            "payload.a": "x",
+            "payload.b.c": "y",
+            "payload.n": 5
+          }
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}

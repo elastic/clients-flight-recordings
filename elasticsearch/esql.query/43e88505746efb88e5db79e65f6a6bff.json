@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "A column of the query named _doc does not replace the document NESTED_EXPAND reads",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_orders_items | LOOKUP JOIN ne_lookup_note ON id | RENAME note AS _doc | NESTED_EXPAND items | KEEP _doc, items.qty | SORT items.qty | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 06 Dec 2026 11:06:25 GMT",
+      "took-nanos": "28533853",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-47a799f6b4e951267ee6fa3f299747a6124c3119 \"Line 1:74: Column name [_doc] starts with [_], which is reserved for internal columns\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_doc",
+          "type": "keyword"
+        },
+        {
+          "name": "items.qty",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1796555185072,
+      "cpu_nanos": 1251651,
+      "documents_found": 1,
+      "driver_nanos": 1136696,
+      "expiration_time_in_millis": 1796987185026,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 16,
+      "search_cpu_nanos": 2837053,
+      "search_load_nanos": 3424083,
+      "search_waiting_nanos": 79738,
+      "start_time_in_millis": 1796555185044,
+      "took": 28,
+      "values": [
+        [
+          "n",
+          1
+        ],
+        [
+          "n",
+          2
+        ]
+      ],
+      "values_loaded": 1
+    },
+    "statusCode": 200
+  }
+}
