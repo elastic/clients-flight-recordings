@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.7.0-SNAPSHOT`  
-Elasticsearch build hash: `47a799f6b4e951267ee6fa3f299747a6124c3119`
+Elasticsearch build hash: `08759bee90d14c14c643a474484b3c765e63aa87`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ Elasticsearch build hash: `47a799f6b4e951267ee6fa3f299747a6124c3119`
 | `indices.stats` | :red_circle: | 153/153 | 43/152 | stable | undefined |  |
 | `indices.create` | :red_circle: | 1822/1962 | 1962/1962 | stable | undefined |  |
 | `cluster.stats` | :red_circle: | 28/28 | 0/28 | stable | undefined |  |
-| `xpack.usage` | :red_circle: | 106/106 | 2/102 | stable | undefined |  |
+| `xpack.usage` | :red_circle: | 107/107 | 2/103 | stable | undefined |  |
 | `indices.put_index_template` | :red_circle: | 208/214 | 214/214 | stable | undefined |  |
 | `indices.get_settings` | :red_circle: | 112/112 | 80/112 | stable | undefined |  |
 | `indices.put_settings` | :red_circle: | 99/101 | 101/101 | stable | undefined |  |
@@ -411,7 +411,7 @@ Elasticsearch build hash: `47a799f6b4e951267ee6fa3f299747a6124c3119`
 | `put_data_source` | :green_circle: | 7/7 | 0/0 | experimental | undefined |  |
 | `put_dataset` | :green_circle: | 5/5 | 0/0 | experimental | undefined |  |
 | `put_view` | :green_circle: | 55/55 | 0/0 | stable | undefined |  |
-| `query` | :green_circle: | 1137/1137 | 0/0 | stable | undefined |  |
+| `query` | :green_circle: | 1138/1138 | 0/0 | stable | undefined |  |
 | `test_data_source_connection` | :green_circle: | 3/3 | 0/0 | experimental | undefined |  |
 | **Summary** | :green_circle: | 100% | 0% | | | |
 
@@ -1122,8 +1122,8 @@ Elasticsearch build hash: `47a799f6b4e951267ee6fa3f299747a6124c3119`
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `info` | :green_circle: | 8/8 | 4/4 | stable | undefined |  |
-| `usage` | :red_circle: | 106/106 | 2/102 | stable | undefined |  |
-| **Summary** | :red_circle: | 100% | 5.7% | | | |
+| `usage` | :red_circle: | 107/107 | 2/103 | stable | undefined |  |
+| **Summary** | :red_circle: | 100% | 5.6% | | | |
 
 [Back to top](#Summary)
 

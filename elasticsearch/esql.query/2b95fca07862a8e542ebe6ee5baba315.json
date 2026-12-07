@@ -1,0 +1,61 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/264_unmapped_fields_resolved_by_shard.yml",
+  "name": "a filter pushed to each shard scores nothing",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load\"; FROM scored_mapped, scored_unmapped METADATA _index, _score | WHERE MATCH(msg, \"x\") AND k == \"a\" | EVAL score = _score | KEEP _index, score | SORT _index | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 07 Dec 2026 11:09:44 GMT",
+      "took-nanos": "28152095",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "score",
+          "type": "double"
+        }
+      ],
+      "completion_time_in_millis": 1796641784902,
+      "cpu_nanos": 3339664,
+      "documents_found": 2,
+      "driver_nanos": 3959762,
+      "expiration_time_in_millis": 1797073784799,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 26,
+      "search_cpu_nanos": 18479392,
+      "search_load_nanos": 21241682,
+      "search_waiting_nanos": 118164,
+      "start_time_in_millis": 1796641784874,
+      "took": 28,
+      "values": [
+        [
+          "scored_mapped",
+          0.28768208622932434
+        ],
+        [
+          "scored_unmapped",
+          0.28768208622932434
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}
