@@ -1,0 +1,99 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/47_metrics_info.yml",
+  "name": "dimensions of each metric",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "filter": {
+          "range": {
+            "@timestamp": {
+              "gte": "2021-04-28T18:00:00Z",
+              "lte": "2021-04-28T19:00:00Z"
+            }
+          }
+        },
+        "query": "TS metrics_info_dimensions\n| METRICS_INFO\n| EVAL dimension_fields = MV_SORT(dimension_fields)\n| SORT metric_name\n| LIMIT 10\n"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Tue, 08 Dec 2026 11:21:07 GMT",
+      "took-nanos": "29970155",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "metric_name",
+          "type": "keyword"
+        },
+        {
+          "name": "data_stream",
+          "type": "keyword"
+        },
+        {
+          "name": "unit",
+          "type": "keyword"
+        },
+        {
+          "name": "metric_type",
+          "type": "keyword"
+        },
+        {
+          "name": "field_type",
+          "type": "keyword"
+        },
+        {
+          "name": "dimension_fields",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796728867277,
+      "cpu_nanos": 5164961,
+      "documents_found": 4,
+      "driver_nanos": 5069866,
+      "expiration_time_in_millis": 1797160867195,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 24,
+      "search_cpu_nanos": 12384918,
+      "search_load_nanos": 12659517,
+      "search_waiting_nanos": 86742,
+      "start_time_in_millis": 1796728867248,
+      "took": 29,
+      "values": [
+        [
+          "cpu",
+          "metrics_info_dimensions",
+          "percent",
+          "gauge",
+          "double",
+          [
+            "host",
+            "region"
+          ]
+        ],
+        [
+          "disk_io",
+          "metrics_info_dimensions",
+          null,
+          "counter",
+          "long",
+          [
+            "host",
+            "mount"
+          ]
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}
