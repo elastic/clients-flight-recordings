@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.7.0-SNAPSHOT`  
-Elasticsearch build hash: `b37bca1789ba8f416510775cf86fff2fc878d940`
+Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -285,7 +285,7 @@ Elasticsearch build hash: `b37bca1789ba8f416510775cf86fff2fc878d940`
 | `put_settings` | :green_circle: | 88/88 | 87/87 | stable | undefined |  |
 | `remote_info` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `reroute` | :green_circle: | 8/8 | 7/7 | stable | undefined |  |
-| `state` | :green_circle: | 96/96 | 95/95 | stable | undefined |  |
+| `state` | :green_circle: | 98/98 | 97/97 | stable | undefined |  |
 | `stats` | :red_circle: | 28/28 | 0/28 | stable | undefined |  |
 | **Summary** | :red_circle: | 100% | 95% | | | |
 
@@ -411,7 +411,7 @@ Elasticsearch build hash: `b37bca1789ba8f416510775cf86fff2fc878d940`
 | `put_data_source` | :green_circle: | 7/7 | 0/0 | experimental | undefined |  |
 | `put_dataset` | :green_circle: | 5/5 | 0/0 | experimental | undefined |  |
 | `put_view` | :green_circle: | 55/55 | 0/0 | stable | undefined |  |
-| `query` | :green_circle: | 1149/1149 | 0/0 | stable | undefined |  |
+| `query` | :green_circle: | 1156/1156 | 0/0 | stable | undefined |  |
 | `test_data_source_connection` | :green_circle: | 3/3 | 0/0 | experimental | undefined |  |
 | **Summary** | :green_circle: | 100% | 0% | | | |
 
@@ -491,7 +491,7 @@ Elasticsearch build hash: `b37bca1789ba8f416510775cf86fff2fc878d940`
 | `delete_index_template` | :green_circle: | 9/9 | 9/9 | stable | undefined |  |
 | `delete_template` | :green_circle: | 9/9 | 9/9 | stable | undefined | deprecated |
 | `disk_usage` | :green_circle: | 6/6 | 6/6 | experimental | undefined |  |
-| `downsample` | :green_circle: | 59/59 | 59/59 | stable | undefined |  |
+| `downsample` | :green_circle: | 60/60 | 60/60 | stable | undefined |  |
 | `exists` | :green_circle: | 46/46 | 46/46 | stable | undefined |  |
 | `exists_alias` | :green_circle: | 37/37 | 37/37 | stable | undefined |  |
 | `exists_index_template` | :white_circle: | Missing test | Missing test | stable | undefined |  |

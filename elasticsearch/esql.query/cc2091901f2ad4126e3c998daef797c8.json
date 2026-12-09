@@ -1,0 +1,61 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/308_unmapped_load_all_subqueries.yml",
+  "name": "LOAD_ALL runs a sub-query union whose conversion resolves on a later analyzer pass",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM (FROM la_sub_ip), (FROM la_sub_ip) | WHERE TO_STRING(ip) == \"172.21.3.15\" OR does_not_exist IS NOT NULL | EVAL x = TO_STRING(ip) | KEEP ip, x | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 09 Dec 2026 11:14:44 GMT",
+      "took-nanos": "14085991",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "ip",
+          "type": "ip"
+        },
+        {
+          "name": "x",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1796814884805,
+      "cpu_nanos": 1129909,
+      "documents_found": 2,
+      "driver_nanos": 982587,
+      "expiration_time_in_millis": 1797246884611,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 18,
+      "search_cpu_nanos": 3956953,
+      "search_load_nanos": 4504063,
+      "search_waiting_nanos": 440613,
+      "start_time_in_millis": 1796814884791,
+      "took": 14,
+      "values": [
+        [
+          "172.21.3.15",
+          "172.21.3.15"
+        ],
+        [
+          "172.21.3.15",
+          "172.21.3.15"
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}
