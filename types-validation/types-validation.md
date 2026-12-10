@@ -1,20 +1,20 @@
 ## Summary
 
 Elasticsearch version: `9.7.0-SNAPSHOT`  
-Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
+Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
-| 627 | 587 (93.6%) | 40 (6.4%) | 141 (22.5%) | 0 (0%) |
+| 627 | 583 (93%) | 44 (7%) | 141 (22.5%) | 0 (0%) |
 
 <details>
 <summary>Breakdown by stability</summary>
 
 |  | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- | --- |
-| `stable` | 514 | 479 (93.2%) | 35 (6.8%) | 110 | 0 |
+| `stable` | 514 | 476 (92.6%) | 38 (7.4%) | 110 | 0 |
 | `beta` | 24 | 21 (87.5%) | 3 (12.5%) | 0 | 0 |
-| `experimental` | 80 | 78 (97.5%) | 2 (2.5%) | 22 | 0 |
+| `experimental` | 80 | 77 (96.3%) | 3 (3.8%) | 22 | 0 |
 
 </details>
 
@@ -45,16 +45,16 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `indices.create` | :red_circle: | 1824/1967 | 1967/1967 | stable | undefined |  |
 | `cluster.stats` | :red_circle: | 28/28 | 0/28 | stable | undefined |  |
 | `xpack.usage` | :red_circle: | 107/107 | 2/103 | stable | undefined |  |
-| `indices.put_index_template` | :red_circle: | 208/214 | 214/214 | stable | undefined |  |
+| `indices.put_index_template` | :red_circle: | 209/215 | 215/215 | stable | undefined |  |
 | `indices.get_settings` | :red_circle: | 112/112 | 80/112 | stable | undefined |  |
 | `indices.put_settings` | :red_circle: | 99/101 | 101/101 | stable | undefined |  |
+| `cluster.put_component_template` | :red_circle: | 44/45 | 45/45 | stable | undefined |  |
 | `indices.put_template` | :red_circle: | 46/48 | 48/48 | stable | undefined | deprecated |
 | `nodes.stats` | :red_circle: | 57/57 | 28/57 | stable | undefined |  |
 | `cluster.get_component_template` | :red_circle: | 16/16 | 14/16 | stable | undefined |  |
 | `indices.get_data_stream` | :red_circle: | 150/150 | 95/150 | stable | undefined |  |
 | `indices.rollover` | :red_circle: | 72/72 | 2/72 | stable | undefined |  |
-| `snapshot.get_repository` | :red_circle: | 24/24 | 11/24 | stable | undefined |  |
-| **Summary** | :red_circle: | 97.6% | 93% | | | |
+| **Summary** | :red_circle: | 97.6% | 93.2% | | | |
 
 </details>
 
@@ -114,7 +114,7 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 
 ## Report
 
-:construction: 22.9% namespaces have failures, and the namespace with the most failures is [`simulate`](#simulate) with 100% failures.
+:construction: 25% namespaces have failures, and the namespace with the most failures is [`simulate`](#simulate) with 100% failures.
 
 ### _internal
 
@@ -281,13 +281,13 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `info` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `pending_tasks` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `post_voting_config_exclusions` | :green_circle: | 5/5 | 5/5 | stable | undefined |  |
-| `put_component_template` | :green_circle: | 43/43 | 43/43 | stable | undefined |  |
+| `put_component_template` | :red_circle: | 44/45 | 45/45 | stable | undefined |  |
 | `put_settings` | :green_circle: | 88/88 | 87/87 | stable | undefined |  |
 | `remote_info` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `reroute` | :green_circle: | 8/8 | 7/7 | stable | undefined |  |
 | `state` | :green_circle: | 98/98 | 97/97 | stable | undefined |  |
 | `stats` | :red_circle: | 28/28 | 0/28 | stable | undefined |  |
-| **Summary** | :red_circle: | 100% | 95% | | | |
+| **Summary** | :red_circle: | 99.8% | 95% | | | |
 
 [Back to top](#Summary)
 
@@ -524,7 +524,7 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `put_data_stream_mappings` | :red_circle: | 9/9 | 8/9 | stable | undefined |  |
 | `put_data_stream_options` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `put_data_stream_settings` | :red_circle: | 10/13 | 0/13 | stable | undefined |  |
-| `put_index_template` | :red_circle: | 208/214 | 214/214 | stable | undefined |  |
+| `put_index_template` | :red_circle: | 209/215 | 215/215 | stable | undefined |  |
 | `put_mapping` | :red_circle: | 177/182 | 185/185 | stable | undefined |  |
 | `put_settings` | :red_circle: | 99/101 | 101/101 | stable | undefined |  |
 | `put_template` | :red_circle: | 46/48 | 48/48 | stable | undefined | deprecated |
@@ -873,7 +873,7 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `activate_user_profile` | :green_circle: | 11/11 | 11/11 | stable | undefined |  |
-| `authenticate` | :green_circle: | 51/51 | 51/51 | stable | undefined |  |
+| `authenticate` | :green_circle: | 56/56 | 56/56 | stable | undefined |  |
 | `bulk_delete_role` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `bulk_put_role` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `bulk_update_api_keys` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
@@ -884,9 +884,9 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `clear_cached_roles` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
 | `clear_cached_service_tokens` | :green_circle: | 5/5 | 5/5 | stable | undefined |  |
 | `clone_api_key` | :white_circle: | Missing test | Missing test | experimental | undefined |  |
-| `create_api_key` | :green_circle: | 92/92 | 83/83 | stable | undefined |  |
+| `create_api_key` | :green_circle: | 93/93 | 84/84 | stable | undefined |  |
 | `create_cross_cluster_api_key` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
-| `create_service_token` | :green_circle: | 25/25 | 25/25 | stable | undefined |  |
+| `create_service_token` | :green_circle: | 27/27 | 27/27 | stable | undefined |  |
 | `delegate_pki` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `delete_privileges` | :green_circle: | 6/6 | 6/6 | stable | undefined |  |
 | `delete_role` | :green_circle: | 8/8 | 8/8 | stable | undefined |  |
@@ -905,7 +905,7 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `get_privileges` | :green_circle: | 12/12 | 12/12 | stable | undefined |  |
 | `get_role` | :green_circle: | 25/25 | 25/25 | stable | undefined |  |
 | `get_role_mapping` | :green_circle: | 18/18 | 10/10 | stable | undefined |  |
-| `get_service_accounts` | :green_circle: | 22/22 | 22/22 | stable | undefined |  |
+| `get_service_accounts` | :red_circle: | 26/26 | 24/26 | stable | undefined |  |
 | `get_service_credentials` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `get_settings` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `get_stats` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
@@ -925,10 +925,10 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `put_role` | :green_circle: | 44/44 | 43/43 | stable | undefined |  |
 | `put_role_mapping` | :green_circle: | 2/2 | 11/11 | stable | undefined |  |
 | `put_user` | :green_circle: | 49/49 | 48/48 | stable | undefined |  |
-| `put_user_managed_service_account` | :green_circle: | 34/34 | 34/34 | stable | undefined |  |
+| `put_user_managed_service_account` | :red_circle: | 35/43 | 43/43 | stable | undefined |  |
 | `query_api_keys` | :green_circle: | 14/14 | 14/14 | stable | undefined |  |
 | `query_role` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
-| `query_service_accounts` | :green_circle: | 31/31 | 31/31 | experimental | undefined |  |
+| `query_service_accounts` | :red_circle: | 35/35 | 31/35 | experimental | undefined |  |
 | `query_user` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `saml_authenticate` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `saml_complete_logout` | :white_circle: | Missing test | Missing test | stable | undefined |  |
@@ -941,7 +941,7 @@ Elasticsearch build hash: `bef5fce13baedd9e0386ad61c1015488f842e027`
 | `update_cross_cluster_api_key` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
 | `update_settings` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
 | `update_user_profile_data` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
-| **Summary** | :green_circle: | 100% | 100% | | | |
+| **Summary** | :red_circle: | 98.9% | 99.2% | | | |
 
 [Back to top](#Summary)
 

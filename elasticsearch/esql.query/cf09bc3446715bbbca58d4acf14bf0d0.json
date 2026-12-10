@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/264_unmapped_fields_resolved_by_shard.yml",
+  "name": "a shard runs the filter on the container of its unmapped fields",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load\"; FROM numbers, sink METADATA _id | EVAL n = k::long | WHERE n > 1 | KEEP _id, n | SORT _id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Thu, 10 Dec 2026 11:14:14 GMT",
+      "took-nanos": "16741265",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-79322bd87d32ab58ef8702a424938614d7a0fdb9 \"Line 1:29: evaluation of [FROM numbers, sink METADATA _id] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-79322bd87d32ab58ef8702a424938614d7a0fdb9 \"Line 1:29: org.elasticsearch.xpack.esql.core.InvalidArgumentException: Cannot parse number [a]\", 299 Elasticsearch-9.7.0-79322bd87d32ab58ef8702a424938614d7a0fdb9 \"Line 1:29: org.elasticsearch.xpack.esql.core.InvalidArgumentException: Cannot parse number [b]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_id",
+          "type": "keyword"
+        },
+        {
+          "name": "n",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1796901254733,
+      "cpu_nanos": 3437192,
+      "documents_found": 5,
+      "driver_nanos": 3367104,
+      "expiration_time_in_millis": 1797333254596,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 30,
+      "search_cpu_nanos": 6598455,
+      "search_load_nanos": 7614929,
+      "search_waiting_nanos": 111128,
+      "start_time_in_millis": 1796901254717,
+      "took": 16,
+      "values": [
+        [
+          "c4",
+          2
+        ],
+        [
+          "n1",
+          3
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}
