@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.5.8-SNAPSHOT`  
-Elasticsearch build hash: `eb548d2b1c0f425d0e637e08f240a12f462bb420`
+Elasticsearch build hash: `ce421d0e8a8cf7da3dad383298e6869050104e66`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
