@@ -1,0 +1,52 @@
+{
+  "api": "indices.put_index_template",
+  "file": "/test/platinum/downsample-with-security/10_basic.yml",
+  "name": "Downsample a backing index is allowed when the user has the same privileges on the data stream and on the target",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "data_stream": {
+        },
+        "index_patterns": [
+          "inherited-metrics-*"
+        ],
+        "template": {
+          "mappings": {
+            "properties": {
+              "@timestamp": {
+                "type": "date"
+              },
+              "metricset": {
+                "time_series_dimension": true,
+                "type": "keyword"
+              },
+              "value": {
+                "time_series_metric": "gauge",
+                "type": "double"
+              }
+            }
+          },
+          "settings": {
+            "index": {
+              "mode": "time_series"
+            }
+          }
+        }
+      },
+      "name": "inherited-metrics-template"
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "21",
+      "content-type": "application/json",
+      "date": "Fri, 11 Dec 2026 10:53:16 GMT",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "acknowledged": true
+    },
+    "statusCode": 200
+  }
+}

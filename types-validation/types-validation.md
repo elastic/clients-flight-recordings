@@ -1,18 +1,18 @@
 ## Summary
 
-Elasticsearch version: `9.7.0-SNAPSHOT`  
-Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
+Elasticsearch version: `undefined`  
+Elasticsearch build hash: `undefined`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
-| 627 | 583 (93%) | 44 (7%) | 141 (22.5%) | 0 (0%) |
+| 627 | 581 (92.7%) | 46 (7.3%) | 141 (22.5%) | 0 (0%) |
 
 <details>
 <summary>Breakdown by stability</summary>
 
 |  | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- | --- |
-| `stable` | 514 | 476 (92.6%) | 38 (7.4%) | 110 | 0 |
+| `stable` | 514 | 474 (92.2%) | 40 (7.8%) | 110 | 0 |
 | `beta` | 24 | 21 (87.5%) | 3 (12.5%) | 0 | 0 |
 | `experimental` | 80 | 77 (96.3%) | 3 (3.8%) | 22 | 0 |
 
@@ -34,7 +34,8 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `search` | :red_circle: | 3598/3611 | 3607/3611 | stable | undefined |  |
+| `search` | :red_circle: | 3602/3615 | 3611/3615 | stable | undefined |  |
+| `indices.get` | :red_circle: | 72/72 | 71/72 | stable | undefined |  |
 | `ml.get_jobs` | :red_circle: | 29/29 | 21/29 | stable | undefined |  |
 | `indices.get_mapping` | :red_circle: | 303/303 | 251/303 | stable | undefined |  |
 | `watcher.get_watch` | :red_circle: | 42/42 | 39/42 | stable | undefined |  |
@@ -42,19 +43,18 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `indices.put_mapping` | :red_circle: | 177/182 | 185/185 | stable | undefined |  |
 | `ml.get_datafeeds` | :red_circle: | 24/24 | 16/24 | stable | undefined |  |
 | `indices.stats` | :red_circle: | 153/153 | 43/152 | stable | undefined |  |
-| `indices.create` | :red_circle: | 1824/1967 | 1967/1967 | stable | undefined |  |
+| `indices.create` | :red_circle: | 1825/1968 | 1968/1968 | stable | undefined |  |
 | `cluster.stats` | :red_circle: | 28/28 | 0/28 | stable | undefined |  |
 | `xpack.usage` | :red_circle: | 107/107 | 2/103 | stable | undefined |  |
-| `indices.put_index_template` | :red_circle: | 209/215 | 215/215 | stable | undefined |  |
+| `indices.put_index_template` | :red_circle: | 210/216 | 216/216 | stable | undefined |  |
 | `indices.get_settings` | :red_circle: | 112/112 | 80/112 | stable | undefined |  |
-| `indices.put_settings` | :red_circle: | 99/101 | 101/101 | stable | undefined |  |
+| `indices.put_settings` | :red_circle: | 100/102 | 102/102 | stable | undefined |  |
 | `cluster.put_component_template` | :red_circle: | 44/45 | 45/45 | stable | undefined |  |
 | `indices.put_template` | :red_circle: | 46/48 | 48/48 | stable | undefined | deprecated |
 | `nodes.stats` | :red_circle: | 57/57 | 28/57 | stable | undefined |  |
 | `cluster.get_component_template` | :red_circle: | 16/16 | 14/16 | stable | undefined |  |
-| `indices.get_data_stream` | :red_circle: | 150/150 | 95/150 | stable | undefined |  |
-| `indices.rollover` | :red_circle: | 72/72 | 2/72 | stable | undefined |  |
-| **Summary** | :red_circle: | 97.6% | 93.2% | | | |
+| `indices.get_data_stream` | :red_circle: | 151/151 | 95/151 | stable | undefined |  |
+| **Summary** | :red_circle: | 97.6% | 94.1% | | | |
 
 </details>
 
@@ -114,7 +114,7 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 
 ## Report
 
-:construction: 25% namespaces have failures, and the namespace with the most failures is [`simulate`](#simulate) with 100% failures.
+:construction: 27.1% namespaces have failures, and the namespace with the most failures is [`simulate`](#simulate) with 100% failures.
 
 ### _internal
 
@@ -158,7 +158,7 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `bulk` | :green_circle: | 791/791 | 809/809 | stable | undefined |  |
+| `bulk` | :green_circle: | 797/797 | 815/815 | stable | undefined |  |
 | `cancel_reindex` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `capabilities` | :green_circle: | 2/2 | 2/2 | experimental | undefined |  |
 | `clear_scroll` | :green_circle: | 17/17 | 17/17 | stable | undefined |  |
@@ -180,7 +180,7 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `get_script_languages` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `get_source` | :green_circle: | 19/19 | 19/19 | stable | undefined |  |
 | `health_report` | :green_circle: | 14/14 | 14/14 | stable | undefined |  |
-| `index` | :green_circle: | 2180/2180 | 2182/2182 | stable | undefined |  |
+| `index` | :green_circle: | 2181/2181 | 2183/2183 | stable | undefined |  |
 | `info` | :green_circle: | 5/5 | 5/5 | stable | undefined |  |
 | `knn_eval` | :white_circle: | Missing test | Missing test | experimental | undefined |  |
 | `knn_search` | :green_circle: | 4/4 | 4/4 | experimental | undefined | deprecated |
@@ -198,14 +198,14 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `render_search_template` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `scripts_painless_execute` | :green_circle: | 4/4 | 4/4 | experimental | undefined |  |
 | `scroll` | :green_circle: | 72/72 | 23/23 | stable | undefined |  |
-| `search` | :red_circle: | 3598/3611 | 3607/3611 | stable | undefined |  |
+| `search` | :red_circle: | 3602/3615 | 3611/3615 | stable | undefined |  |
 | `search_mvt` | :green_circle: | 34/34 | 0/0 | stable | undefined |  |
 | `search_shards` | :green_circle: | 10/10 | 10/10 | stable | undefined |  |
 | `search_template` | :green_circle: | 2/2 | 1/1 | stable | undefined |  |
 | `terms_enum` | :green_circle: | 47/47 | 47/47 | stable | undefined |  |
 | `termvectors` | :green_circle: | 8/8 | 8/8 | stable | undefined |  |
 | `update` | :green_circle: | 47/47 | 47/47 | stable | undefined |  |
-| `update_by_query` | :green_circle: | 47/47 | 46/46 | stable | undefined |  |
+| `update_by_query` | :green_circle: | 49/49 | 48/48 | stable | undefined |  |
 | `update_by_query_rethrottle` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | **Summary** | :red_circle: | 99.8% | 99.9% | | | |
 
@@ -411,9 +411,9 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `put_data_source` | :green_circle: | 7/7 | 0/0 | experimental | undefined |  |
 | `put_dataset` | :green_circle: | 5/5 | 0/0 | experimental | undefined |  |
 | `put_view` | :green_circle: | 55/55 | 0/0 | stable | undefined |  |
-| `query` | :green_circle: | 1156/1156 | 0/0 | stable | undefined |  |
+| `query` | :red_circle: | 1158/1161 | 0/0 | stable | undefined |  |
 | `test_data_source_connection` | :green_circle: | 3/3 | 0/0 | experimental | undefined |  |
-| **Summary** | :green_circle: | 100% | 0% | | | |
+| **Summary** | :red_circle: | 99.8% | 0% | | | |
 
 [Back to top](#Summary)
 
@@ -479,8 +479,8 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `clear_cache` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `clone` | :green_circle: | 5/5 | 5/5 | stable | undefined |  |
 | `close` | :green_circle: | 51/51 | 51/51 | stable | undefined |  |
-| `create` | :red_circle: | 1824/1967 | 1967/1967 | stable | undefined |  |
-| `create_data_stream` | :green_circle: | 162/162 | 162/162 | stable | undefined |  |
+| `create` | :red_circle: | 1825/1968 | 1968/1968 | stable | undefined |  |
+| `create_data_stream` | :green_circle: | 163/163 | 163/163 | stable | undefined |  |
 | `create_from` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `data_streams_stats` | :green_circle: | 9/9 | 9/9 | stable | undefined |  |
 | `delete` | :green_circle: | 131/131 | 131/131 | stable | undefined |  |
@@ -491,7 +491,7 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `delete_index_template` | :green_circle: | 9/9 | 9/9 | stable | undefined |  |
 | `delete_template` | :green_circle: | 9/9 | 9/9 | stable | undefined | deprecated |
 | `disk_usage` | :green_circle: | 6/6 | 6/6 | experimental | undefined |  |
-| `downsample` | :green_circle: | 60/60 | 60/60 | stable | undefined |  |
+| `downsample` | :green_circle: | 63/63 | 63/63 | stable | undefined |  |
 | `exists` | :green_circle: | 46/46 | 46/46 | stable | undefined |  |
 | `exists_alias` | :green_circle: | 37/37 | 37/37 | stable | undefined |  |
 | `exists_index_template` | :white_circle: | Missing test | Missing test | stable | undefined |  |
@@ -500,11 +500,11 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `field_usage_stats` | :green_circle: | 7/7 | 7/7 | experimental | undefined |  |
 | `flush` | :green_circle: | 70/70 | 70/70 | stable | undefined |  |
 | `forcemerge` | :green_circle: | 43/43 | 43/43 | stable | undefined |  |
-| `get` | :green_circle: | 70/70 | 70/70 | stable | undefined |  |
+| `get` | :red_circle: | 72/72 | 71/72 | stable | undefined |  |
 | `get_alias` | :green_circle: | 76/76 | 76/76 | stable | undefined |  |
 | `get_data_lifecycle` | :green_circle: | 16/16 | 16/16 | stable | undefined |  |
 | `get_data_lifecycle_stats` | :white_circle: | Missing test | Missing test | stable | undefined |  |
-| `get_data_stream` | :red_circle: | 150/150 | 95/150 | stable | undefined |  |
+| `get_data_stream` | :red_circle: | 151/151 | 95/151 | stable | undefined |  |
 | `get_data_stream_mappings` | :red_circle: | 20/20 | 18/20 | stable | undefined |  |
 | `get_data_stream_options` | :green_circle: | 9/9 | 9/9 | stable | undefined |  |
 | `get_data_stream_settings` | :green_circle: | 11/11 | 11/11 | stable | undefined |  |
@@ -524,9 +524,9 @@ Elasticsearch build hash: `79322bd87d32ab58ef8702a424938614d7a0fdb9`
 | `put_data_stream_mappings` | :red_circle: | 9/9 | 8/9 | stable | undefined |  |
 | `put_data_stream_options` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `put_data_stream_settings` | :red_circle: | 10/13 | 0/13 | stable | undefined |  |
-| `put_index_template` | :red_circle: | 209/215 | 215/215 | stable | undefined |  |
+| `put_index_template` | :red_circle: | 210/216 | 216/216 | stable | undefined |  |
 | `put_mapping` | :red_circle: | 177/182 | 185/185 | stable | undefined |  |
-| `put_settings` | :red_circle: | 99/101 | 101/101 | stable | undefined |  |
+| `put_settings` | :red_circle: | 100/102 | 102/102 | stable | undefined |  |
 | `put_template` | :red_circle: | 46/48 | 48/48 | stable | undefined | deprecated |
 | `recovery` | :red_circle: | 11/11 | 8/11 | stable | undefined |  |
 | `refresh` | :green_circle: | 558/558 | 558/558 | stable | undefined |  |

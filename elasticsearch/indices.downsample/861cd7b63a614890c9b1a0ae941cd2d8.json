@@ -1,0 +1,54 @@
+{
+  "api": "indices.downsample",
+  "file": "/test/platinum/downsample-with-security/10_basic.yml",
+  "name": "Downsample a backing index is allowed when the user has the same privileges on the data stream and on the target",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "fixed_interval": "1h"
+      },
+      "index": ".ds-inherited-metrics-foo-2026.12.11-000001",
+      "target_index": "downsample-1h-$backing-index"
+    },
+    "headers": {
+      "Authorization": "Basic ZG93bnNhbXBsZV9kYXRhX3N0cmVhbV91c2VyOmRhdGEtc3RyZWFtLXBhc3N3b3Jk"
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "679",
+      "content-type": "application/json",
+      "date": "Fri, 11 Dec 2026 10:53:16 GMT",
+      "www-authenticate": "Basic realm=\"security\", charset=\"UTF-8\", Bearer realm=\"security\", ApiKey"
+    },
+    "payload": {
+      "error": {
+        "header": {
+          "WWW-Authenticate": [
+            "Basic realm=\"security\", charset=\"UTF-8\"",
+            "Bearer realm=\"security\"",
+            "ApiKey"
+          ]
+        },
+        "reason": "unable to authenticate user [downsample_data_stream_user] for REST request [/.ds-inherited-metrics-foo-2026.12.11-000001/_downsample/downsample-1h-%24backing-index]",
+        "root_cause": [
+          {
+            "header": {
+              "WWW-Authenticate": [
+                "Basic realm=\"security\", charset=\"UTF-8\"",
+                "Bearer realm=\"security\"",
+                "ApiKey"
+              ]
+            },
+            "reason": "unable to authenticate user [downsample_data_stream_user] for REST request [/.ds-inherited-metrics-foo-2026.12.11-000001/_downsample/downsample-1h-%24backing-index]",
+            "type": "security_exception"
+          }
+        ],
+        "type": "security_exception"
+      },
+      "status": 401
+    },
+    "statusCode": 401
+  }
+}

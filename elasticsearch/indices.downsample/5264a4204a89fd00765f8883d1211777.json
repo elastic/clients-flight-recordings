@@ -1,0 +1,54 @@
+{
+  "api": "indices.downsample",
+  "file": "/test/platinum/downsample-with-security/10_basic.yml",
+  "name": "Downsample is allowed when the user has no privileges on the target",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "fixed_interval": "1h"
+      },
+      "index": "unreadable-source",
+      "target_index": "downsample-1h-unreadable-source"
+    },
+    "headers": {
+      "Authorization": "Basic ZG93bnNhbXBsZV91bnJlYWRhYmxlX3NvdXJjZV91c2VyOnVucmVhZGFibGUtcGFzc3dvcmQ="
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "641",
+      "content-type": "application/json",
+      "date": "Fri, 11 Dec 2026 10:53:13 GMT",
+      "www-authenticate": "Basic realm=\"security\", charset=\"UTF-8\", Bearer realm=\"security\", ApiKey"
+    },
+    "payload": {
+      "error": {
+        "header": {
+          "WWW-Authenticate": [
+            "Basic realm=\"security\", charset=\"UTF-8\"",
+            "Bearer realm=\"security\"",
+            "ApiKey"
+          ]
+        },
+        "reason": "unable to authenticate user [downsample_unreadable_source_user] for REST request [/unreadable-source/_downsample/downsample-1h-unreadable-source]",
+        "root_cause": [
+          {
+            "header": {
+              "WWW-Authenticate": [
+                "Basic realm=\"security\", charset=\"UTF-8\"",
+                "Bearer realm=\"security\"",
+                "ApiKey"
+              ]
+            },
+            "reason": "unable to authenticate user [downsample_unreadable_source_user] for REST request [/unreadable-source/_downsample/downsample-1h-unreadable-source]",
+            "type": "security_exception"
+          }
+        ],
+        "type": "security_exception"
+      },
+      "status": 401
+    },
+    "statusCode": 401
+  }
+}
