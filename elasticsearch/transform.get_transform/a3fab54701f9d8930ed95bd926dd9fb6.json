@@ -1,0 +1,66 @@
+{
+  "api": "transform.get_transform",
+  "file": "/test/platinum/transform/transforms_crud.yml",
+  "name": "Test put config with valid max_terms_for_change_detection in terms group-by",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "transform_id": "airline-transform-terms-limit"
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "431",
+      "content-type": "application/json",
+      "date": "Sat, 12 Dec 2026 11:45:54 GMT",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "count": 1,
+      "transforms": [
+        {
+          "authorization": {
+            "roles": [
+              "superuser"
+            ]
+          },
+          "create_time": 1797075954795,
+          "dest": {
+            "index": "airline-dest-index"
+          },
+          "id": "airline-transform-terms-limit",
+          "pivot": {
+            "aggregations": {
+              "avg_response": {
+                "avg": {
+                  "field": "responsetime"
+                }
+              }
+            },
+            "group_by": {
+              "airline": {
+                "terms": {
+                  "field": "airline",
+                  "max_terms_for_change_detection": 5000
+                }
+              }
+            }
+          },
+          "settings": {
+          },
+          "source": {
+            "index": [
+              "airline-data"
+            ],
+            "query": {
+              "match_all": {
+              }
+            }
+          },
+          "version": "10.0.0"
+        }
+      ]
+    },
+    "statusCode": 200
+  }
+}

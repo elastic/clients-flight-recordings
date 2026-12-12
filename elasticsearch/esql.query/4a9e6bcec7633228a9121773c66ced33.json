@@ -1,0 +1,78 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/280_unmapped_load_fork.yml",
+  "name": "two-branches-multi-index",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load\"; FROM index1,index2 | FORK (WHERE NOT BYTE_LENGTH(lambda) < 11) (WHERE true) | KEEP lambda, _fork | SORT _fork, lambda"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 12 Dec 2026 11:12:29 GMT",
+      "took-nanos": "15370388",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-92cbc1620cd71ccadcb073f0dfab69a9fb456db8 \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "lambda",
+          "type": "keyword"
+        },
+        {
+          "name": "_fork",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1797073949252,
+      "cpu_nanos": 2355791,
+      "documents_found": 8,
+      "driver_nanos": 2059987,
+      "expiration_time_in_millis": 1797505949178,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 90,
+      "search_cpu_nanos": 4323474,
+      "search_load_nanos": 5569398,
+      "search_waiting_nanos": 2090291,
+      "start_time_in_millis": 1797073949237,
+      "took": 15,
+      "values": [
+        [
+          "elasticsearch",
+          "fork1"
+        ],
+        [
+          "observability",
+          "fork1"
+        ],
+        [
+          "elasticsearch",
+          "fork2"
+        ],
+        [
+          "observability",
+          "fork2"
+        ],
+        [
+          "short",
+          "fork2"
+        ],
+        [
+          "tiny",
+          "fork2"
+        ]
+      ],
+      "values_loaded": 8
+    },
+    "statusCode": 200
+  }
+}

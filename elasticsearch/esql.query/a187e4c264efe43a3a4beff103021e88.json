@@ -1,0 +1,118 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/220_explain.yml",
+  "name": "explainQuery",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "EXPLAIN (from test | where color == \"red\" | eval b = 20)"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 12 Dec 2026 11:08:47 GMT",
+      "took-nanos": "12921185",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-92cbc1620cd71ccadcb073f0dfab69a9fb456db8 \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "cluster",
+          "type": "keyword"
+        },
+        {
+          "name": "node",
+          "type": "keyword"
+        },
+        {
+          "name": "role",
+          "type": "keyword"
+        },
+        {
+          "name": "type",
+          "type": "keyword"
+        },
+        {
+          "name": "plan",
+          "type": "keyword"
+        },
+        {
+          "name": "plan_json",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1797073727248,
+      "cpu_nanos": 54703,
+      "documents_found": 0,
+      "driver_nanos": 31319,
+      "expiration_time_in_millis": 1797505727216,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 0,
+      "search_cpu_nanos": 0,
+      "search_load_nanos": 0,
+      "search_waiting_nanos": 0,
+      "start_time_in_millis": 1797073727236,
+      "took": 12,
+      "values": [
+        [
+          "",
+          "localhost",
+          "coordinator",
+          "parsedPlan",
+          "Eval[[20[INTEGER] AS b#3303]]\n\\_Filter[?color == red[KEYWORD]]\n  \\_UnresolvedRelation[test]",
+          "{\"id\":\"21166\",\"type\":\"Eval\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"fields\":[{\"type\":\"Alias\",\"source\":{\"line\":1,\"column\":50,\"text\":\"b = 20\",\"view\":null},\"repr\":\"20[INTEGER] AS b#3303\",\"args\":[{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":54,\"text\":\"20\",\"view\":null},\"repr\":\"20[INTEGER]\"}]}]},\"children\":[{\"id\":\"21165\",\"type\":\"Filter\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":22,\"text\":\"where color == \\\"red\\\"\",\"view\":null},\"origin\":[],\"properties\":{\"condition\":{\"type\":\"Equals\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color == \\\"red\\\"\",\"view\":null},\"repr\":\"?color == red[KEYWORD]\",\"args\":[{\"type\":\"UnresolvedAttribute\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color\",\"view\":null},\"repr\":\"?color\"},{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":37,\"text\":\"\\\"red\\\"\",\"view\":null},\"repr\":\"red[KEYWORD]\"}]}},\"children\":[{\"id\":\"21164\",\"type\":\"UnresolvedRelation\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"origin\":[],\"properties\":{\"indexPattern\":\"test\"},\"children\":[]}]}]}"
+        ],
+        [
+          "",
+          "localhost",
+          "coordinator",
+          "optimizedLogicalPlan",
+          "Eval[[20[INTEGER] AS b#3303]]\n\\_Limit[1000[INTEGER],false,false]\n  \\_Filter[color{f}#3304 == red[KEYWORD]]\n    \\_EsRelation[test][color{f}#3304, color.keyword{f}#3305, description{f..]",
+          "{\"id\":\"21175\",\"type\":\"Eval\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"fields\":[{\"type\":\"Alias\",\"source\":{\"line\":1,\"column\":50,\"text\":\"b = 20\",\"view\":null},\"repr\":\"20[INTEGER] AS b#3303\",\"args\":[{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":54,\"text\":\"20\",\"view\":null},\"repr\":\"20[INTEGER]\"}]}]},\"children\":[{\"id\":\"21174\",\"type\":\"Limit\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"limit\":{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"repr\":\"1000[INTEGER]\"},\"duplicated\":false,\"local\":false},\"children\":[{\"id\":\"21165\",\"type\":\"Filter\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":22,\"text\":\"where color == \\\"red\\\"\",\"view\":null},\"origin\":[],\"properties\":{\"condition\":{\"type\":\"Equals\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color == \\\"red\\\"\",\"view\":null},\"repr\":\"color{f}#3304 == red[KEYWORD]\",\"args\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":37,\"text\":\"\\\"red\\\"\",\"view\":null},\"repr\":\"red[KEYWORD]\"}]}},\"children\":[{\"id\":\"21168\",\"type\":\"EsRelation\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"origin\":[],\"properties\":{\"indexPattern\":\"test\",\"indexMode\":\"STANDARD\",\"originalIndices\":{\"\":[\"test\"]},\"concreteIndices\":{\"\":[\"test\"]},\"indexProperties\":{\"test\":\"IndexProperties[indexMode=standard, numberOfShards=1, createdVersion=9147000, timeSeriesStats=null]\"},\"p0\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"slices\":\"SliceSelection[kind=UNSPECIFIED, names=[]]\"},\"children\":[]}]}]}]}"
+        ],
+        [
+          "",
+          "localhost",
+          "coordinator",
+          "optimizedPhysicalPlan",
+          "EvalExec[[20[INTEGER] AS b#3303]]\n\\_LimitExec[1000[INTEGER],2148]\n  \\_ExchangeExec[[color{f}#3304, color.keyword{f}#3305, description{f}#3306, description.keyword{f}#3307],false]\n    \\_FragmentExec[filter=null, estimatedRowSize=4, reducer=[], fragment=[<>\nProject[[color{f}#3304, color.keyword{f}#3305, description{f}#3306, description.keyword{f}#3307]]\n\\_Limit[1000[INTEGER],false,false]\n  \\_Filter[color{f}#3304 == red[KEYWORD]]\n    \\_EsRelation[test][color{f}#3304, color.keyword{f}#3305, description{f..]<>]]",
+          "{\"id\":\"21181\",\"type\":\"EvalExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[\"21175\"],\"properties\":{\"fields\":[{\"type\":\"Alias\",\"source\":{\"line\":1,\"column\":50,\"text\":\"b = 20\",\"view\":null},\"repr\":\"20[INTEGER] AS b#3303\",\"args\":[{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":54,\"text\":\"20\",\"view\":null},\"repr\":\"20[INTEGER]\"}]}]},\"children\":[{\"id\":\"21180\",\"type\":\"LimitExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[\"21174\"],\"properties\":{\"limit\":{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"repr\":\"1000[INTEGER]\"},\"estimatedRowSize\":2148},\"children\":[{\"id\":\"21179\",\"type\":\"ExchangeExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"exchange_id\":\"ex-21bd85-559\",\"properties\":{\"p0\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"inBetweenAggs\":false},\"children\":[{\"id\":\"21183\",\"type\":\"FragmentExec\",\"role\":\"physical\",\"source\":{\"line\":null,\"column\":null,\"text\":null,\"view\":null},\"origin\":[],\"properties\":{\"estimatedRowSize\":4,\"fromViewBranch\":false},\"children\":[{\"id\":\"21182\",\"type\":\"Project\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"projections\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}]},\"children\":[{\"id\":\"21174\",\"type\":\"Limit\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"limit\":{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"repr\":\"1000[INTEGER]\"},\"duplicated\":false,\"local\":false},\"children\":[{\"id\":\"21165\",\"type\":\"Filter\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":22,\"text\":\"where color == \\\"red\\\"\",\"view\":null},\"origin\":[],\"properties\":{\"condition\":{\"type\":\"Equals\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color == \\\"red\\\"\",\"view\":null},\"repr\":\"color{f}#3304 == red[KEYWORD]\",\"args\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":37,\"text\":\"\\\"red\\\"\",\"view\":null},\"repr\":\"red[KEYWORD]\"}]}},\"children\":[{\"id\":\"21168\",\"type\":\"EsRelation\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"origin\":[],\"properties\":{\"indexPattern\":\"test\",\"indexMode\":\"STANDARD\",\"originalIndices\":{\"\":[\"test\"]},\"concreteIndices\":{\"\":[\"test\"]},\"indexProperties\":{\"test\":\"IndexProperties[indexMode=standard, numberOfShards=1, createdVersion=9147000, timeSeriesStats=null]\"},\"p0\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"slices\":\"SliceSelection[kind=UNSPECIFIED, names=[]]\"},\"children\":[]}]}]}]}]}]}]}]}"
+        ],
+        [
+          "elasticsearch-x86-64-rest-test",
+          "localhost",
+          "data",
+          "optimizedLocalLogicalPlan",
+          "Project[[color{f}#3304, color.keyword{f}#3305, description{f}#3306, description.keyword{f}#3307]]\n\\_Limit[1000[INTEGER],false,false]\n  \\_Filter[color{f}#3304 == red[KEYWORD]]\n    \\_EsRelation[test][color{f}#3304, color.keyword{f}#3305, description{f..]",
+          "{\"id\":\"21182\",\"type\":\"Project\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"projections\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}]},\"children\":[{\"id\":\"21174\",\"type\":\"Limit\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"limit\":{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"repr\":\"1000[INTEGER]\"},\"duplicated\":false,\"local\":false},\"children\":[{\"id\":\"21165\",\"type\":\"Filter\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":22,\"text\":\"where color == \\\"red\\\"\",\"view\":null},\"origin\":[],\"properties\":{\"condition\":{\"type\":\"Equals\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color == \\\"red\\\"\",\"view\":null},\"repr\":\"color{f}#3304 == red[KEYWORD]\",\"args\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":28,\"text\":\"color\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":37,\"text\":\"\\\"red\\\"\",\"view\":null},\"repr\":\"red[KEYWORD]\"}]}},\"children\":[{\"id\":\"21168\",\"type\":\"EsRelation\",\"role\":\"logical\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"origin\":[],\"properties\":{\"indexPattern\":\"test\",\"indexMode\":\"STANDARD\",\"originalIndices\":{\"\":[\"test\"]},\"concreteIndices\":{\"\":[\"test\"]},\"indexProperties\":{\"test\":\"IndexProperties[indexMode=standard, numberOfShards=1, createdVersion=9147000, timeSeriesStats=null]\"},\"p0\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"slices\":\"SliceSelection[kind=UNSPECIFIED, names=[]]\"},\"children\":[]}]}]}]}"
+        ],
+        [
+          "elasticsearch-x86-64-rest-test",
+          "localhost",
+          "data",
+          "localPhysicalPlan",
+          "ExchangeSinkExec[[color{f}#3304, color.keyword{f}#3305, description{f}#3306, description.keyword{f}#3307],false]\n\\_ProjectExec[[color{f}#3304, color.keyword{f}#3305, description{f}#3306, description.keyword{f}#3307]]\n  \\_FieldExtractExec[[color{f}#3304, color.keyword{f}#3305, description{f..]<[],[],[]>,_doc{f}#3308]\n    \\_EsQueryExec[test], indexMode[standard], [_doc{f}#3308], limit[1000], sort[] estimatedRowSize[2156] queryBuilderAndTags [[QueryBuilderAndTags[query={\n  \"esql_single_value\" : {\n    \"field\" : \"color:synthetic_source_delegate\",\n    \"next\" : {\n      \"equals_synthetic_source_delegate\" : {\n        \"color\" : {\n          \"value\" : \"red\",\n          \"boost\" : 0.0\n        }\n      }\n    },\n    \"source\" : \"color == \\\"red\\\"@1:28\"\n  }\n}, tags=[]]]]",
+          "{\"id\":\"21194\",\"type\":\"ExchangeSinkExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"exchange_id\":\"ex-21bd85-559\",\"properties\":{\"p0\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"intermediateAgg\":false},\"children\":[{\"id\":\"21208\",\"type\":\"ProjectExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[\"21182\"],\"properties\":{\"projections\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}]},\"children\":[{\"id\":\"21218\",\"type\":\"FieldExtractExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"properties\":{\"attributesToExtract\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"p0\":\"NONE\"},\"children\":[{\"id\":\"21209\",\"type\":\"EsQueryExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"origin\":[\"21205\"],\"properties\":{\"indexPattern\":\"test\",\"indexMode\":\"STANDARD\",\"attrs\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"_doc{f}#3308\"}],\"limit\":{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"repr\":\"1000[INTEGER]\"},\"estimatedRowSize\":2156,\"detail\":{\"query\":\"{\\n  \\\"esql_single_value\\\" : {\\n    \\\"field\\\" : \\\"color:synthetic_source_delegate\\\",\\n    \\\"next\\\" : {\\n      \\\"equals_synthetic_source_delegate\\\" : {\\n        \\\"color\\\" : {\\n          \\\"value\\\" : \\\"red\\\",\\n          \\\"boost\\\" : 0.0\\n        }\\n      }\\n    },\\n    \\\"source\\\" : \\\"color == \\\\\\\"red\\\\\\\"@1:28\\\"\\n  }\\n}\"}},\"children\":[]}]}]}]}"
+        ],
+        [
+          "elasticsearch-x86-64-rest-test",
+          "localhost",
+          "final",
+          "physicalPlan",
+          "OutputExec[org.elasticsearch.xpack.esql.plugin.BoundedPageCollector@1de6e8a5]\n\\_EvalExec[[20[INTEGER] AS b#3303]]\n  \\_LimitExec[1000[INTEGER],2148]\n    \\_ExchangeSourceExec[[color{f}#3304, color.keyword{f}#3305, description{f}#3306, description.keyword{f}#3307],false]",
+          "{\"id\":\"21198\",\"type\":\"OutputExec\",\"role\":\"physical\",\"source\":{\"line\":null,\"column\":null,\"text\":null,\"view\":null},\"origin\":[],\"properties\":{\"pageConsumer\":\"org.elasticsearch.xpack.esql.plugin.BoundedPageCollector@1de6e8a5\"},\"children\":[{\"id\":\"21181\",\"type\":\"EvalExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[\"21175\"],\"properties\":{\"fields\":[{\"type\":\"Alias\",\"source\":{\"line\":1,\"column\":50,\"text\":\"b = 20\",\"view\":null},\"repr\":\"20[INTEGER] AS b#3303\",\"args\":[{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":54,\"text\":\"20\",\"view\":null},\"repr\":\"20[INTEGER]\"}]}]},\"children\":[{\"id\":\"21180\",\"type\":\"LimitExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[\"21174\"],\"properties\":{\"limit\":{\"type\":\"Literal\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"repr\":\"1000[INTEGER]\"},\"estimatedRowSize\":2148},\"children\":[{\"id\":\"21195\",\"type\":\"ExchangeSourceExec\",\"role\":\"physical\",\"source\":{\"line\":1,\"column\":45,\"text\":\"eval b = 20\",\"view\":null},\"origin\":[],\"exchange_id\":\"ex-21bd85-559\",\"properties\":{\"p0\":[{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color{f}#3304\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"color.keyword{f}#3305\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description{f}#3306\"},{\"type\":\"FieldAttribute\",\"source\":{\"line\":1,\"column\":10,\"text\":\"from test\",\"view\":null},\"repr\":\"description.keyword{f}#3307\"}],\"intermediateAgg\":false},\"children\":[]}]}]}]}"
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}

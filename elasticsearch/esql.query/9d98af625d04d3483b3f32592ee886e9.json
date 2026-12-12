@@ -1,0 +1,61 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "An implicit HIGHLIGHT borrows the WHERE before NESTED_EXPAND",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_text | WHERE MATCH(content, \"fox\") | NESTED_EXPAND items | HIGHLIGHT | KEEP items.qty, highlight_content | SORT items.qty | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 12 Dec 2026 11:13:48 GMT",
+      "took-nanos": "55233360",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "items.qty",
+          "type": "long"
+        },
+        {
+          "name": "highlight_content",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1797074028020,
+      "cpu_nanos": 3657877,
+      "documents_found": 1,
+      "driver_nanos": 3525335,
+      "expiration_time_in_millis": 1797506027824,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 23,
+      "search_cpu_nanos": 3223780,
+      "search_load_nanos": 3956526,
+      "search_waiting_nanos": 91746,
+      "start_time_in_millis": 1797074027965,
+      "took": 55,
+      "values": [
+        [
+          1,
+          "the quick <em>fox</em>"
+        ],
+        [
+          2,
+          "the quick <em>fox</em>"
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}
