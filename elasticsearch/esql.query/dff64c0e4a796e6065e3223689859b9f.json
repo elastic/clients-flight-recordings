@@ -1,0 +1,69 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/47_metrics_info.yml",
+  "name": "dimension keys of a flattened field",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "filter": {
+          "range": {
+            "@timestamp": {
+              "gte": "2021-04-28T18:00:00Z",
+              "lte": "2021-04-28T19:00:00Z"
+            }
+          }
+        },
+        "query": "TS metrics_info_flattened\n| METRICS_INFO\n| EVAL dimension_fields = MV_SORT(dimension_fields)\n| KEEP metric_name, dimension_fields\n| LIMIT 10\n"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 13 Dec 2026 11:21:48 GMT",
+      "took-nanos": "10637600",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "metric_name",
+          "type": "keyword"
+        },
+        {
+          "name": "dimension_fields",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1797160908617,
+      "cpu_nanos": 3188850,
+      "documents_found": 2,
+      "driver_nanos": 3128223,
+      "expiration_time_in_millis": 1797592908544,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 14,
+      "search_cpu_nanos": 3915831,
+      "search_load_nanos": 4146330,
+      "search_peak_memory_bytes": 416128,
+      "search_waiting_nanos": 160939,
+      "start_time_in_millis": 1797160908607,
+      "took": 10,
+      "values": [
+        [
+          "voltage",
+          [
+            "deployment.build.tag",
+            "uid"
+          ]
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}

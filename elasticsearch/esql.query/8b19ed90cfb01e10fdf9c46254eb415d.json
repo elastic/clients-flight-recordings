@@ -1,0 +1,63 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/251_columnar_ip.yml",
+  "name": "Test indexed ip field",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM test METADATA _id | WHERE ip_indexed == \"10.0.0.2\" OR CIDR_MATCH(ip_indexed, \"192.168.0.0/16\") | KEEP _id, ip_indexed | SORT _id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 13 Dec 2026 11:12:27 GMT",
+      "took-nanos": "14003862",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-edf679761b2fb80607dc74cdca4b5f37a9a0a61d \"Line 1:71: evaluation of [ip_indexed] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-edf679761b2fb80607dc74cdca4b5f37a9a0a61d \"Line 1:71: java.lang.IllegalArgumentException: single-value function encountered multi-value\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_id",
+          "type": "keyword"
+        },
+        {
+          "name": "ip_indexed",
+          "type": "ip"
+        }
+      ],
+      "completion_time_in_millis": 1797160347675,
+      "cpu_nanos": 2664503,
+      "documents_found": 2,
+      "driver_nanos": 2579110,
+      "expiration_time_in_millis": 1797592347555,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 22,
+      "search_cpu_nanos": 4817148,
+      "search_load_nanos": 5769302,
+      "search_peak_memory_bytes": 69566,
+      "search_waiting_nanos": 112658,
+      "start_time_in_millis": 1797160347661,
+      "took": 14,
+      "values": [
+        [
+          "1",
+          "192.168.1.1"
+        ],
+        [
+          "3",
+          "10.0.0.2"
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}
