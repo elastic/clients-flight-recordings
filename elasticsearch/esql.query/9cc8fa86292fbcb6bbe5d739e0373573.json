@@ -1,0 +1,74 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "A column of the query named _doc does not replace the document NESTED_EXPAND reads",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM nested_expand | EVAL _doc = CONCAT(id, \"-user\"), `$$nested_expand$_doc` = CONCAT(id, \"-other\") | NESTED_EXPAND items | KEEP _doc, `$$nested_expand$_doc`, items.qty | SORT items.qty | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 11:21:55 GMT",
+      "took-nanos": "10226990",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-f2111a2273323d588c40fff1927af154b2c8321c \"Line 1:27: Column name [_doc] starts with [_], which is reserved for internal columns\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_doc",
+          "type": "keyword"
+        },
+        {
+          "name": "$$nested_expand$_doc",
+          "type": "keyword"
+        },
+        {
+          "name": "items.qty",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1797247315514,
+      "cpu_nanos": 1028451,
+      "documents_found": 2,
+      "driver_nanos": 955344,
+      "expiration_time_in_millis": 1797679315369,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 26,
+      "search_cpu_nanos": 2125904,
+      "search_load_nanos": 4295261,
+      "search_peak_memory_bytes": 339859,
+      "search_waiting_nanos": 39723,
+      "start_time_in_millis": 1797247315504,
+      "took": 10,
+      "values": [
+        [
+          "1-user",
+          "1-other",
+          1
+        ],
+        [
+          "1-user",
+          "1-other",
+          2
+        ],
+        [
+          "2-user",
+          "2-other",
+          null
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}
