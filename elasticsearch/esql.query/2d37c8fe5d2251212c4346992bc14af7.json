@@ -1,0 +1,57 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/264_unmapped_fields_resolved_by_shard.yml",
+  "name": "a multi-valued field read from _source warns as it does after loading",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load\"; FROM mapped,mv_unmapped METADATA _id | EVAL k = CONCAT(k, \"\") | WHERE k == \"a\" | KEEP _id | SORT _id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Tue, 15 Dec 2026 11:08:15 GMT",
+      "took-nanos": "10361368",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-f362efb1c04fdfed48e7bf1efe1711fc3a36bd81 \"Line 1:77: evaluation of [CONCAT(k, \\\"\\\")] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-f362efb1c04fdfed48e7bf1efe1711fc3a36bd81 \"Line 1:77: java.lang.IllegalArgumentException: single-value function encountered multi-value\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_id",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1797332895642,
+      "cpu_nanos": 1677536,
+      "documents_found": 5,
+      "driver_nanos": 1539501,
+      "expiration_time_in_millis": 1797764895522,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 35,
+      "search_cpu_nanos": 2986906,
+      "search_load_nanos": 3513573,
+      "search_peak_memory_bytes": 357104,
+      "search_waiting_nanos": 156995,
+      "start_time_in_millis": 1797332895632,
+      "took": 10,
+      "values": [
+        [
+          "m1"
+        ],
+        [
+          "v2"
+        ]
+      ],
+      "values_loaded": 7
+    },
+    "statusCode": 200
+  }
+}
