@@ -1,0 +1,64 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/40_tsdb.yml",
+  "name": "TS null filtering through expressions over metrics",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "TS test-metric-casts | EVAL computed = a + plain | STATS a = max(a), absent = max(absent_over_time(computed)) BY host | SORT host"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Tue, 15 Dec 2026 11:08:35 GMT",
+      "took-nanos": "15104067",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "a",
+          "type": "long"
+        },
+        {
+          "name": "absent",
+          "type": "boolean"
+        },
+        {
+          "name": "host",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1797332915389,
+      "cpu_nanos": 3684681,
+      "documents_found": 2,
+      "driver_nanos": 3673848,
+      "expiration_time_in_millis": 1797764915275,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 34,
+      "start_time_in_millis": 1797332915374,
+      "took": 15,
+      "values": [
+        [
+          1,
+          true,
+          "h1"
+        ],
+        [
+          null,
+          true,
+          "h2"
+        ]
+      ],
+      "values_loaded": 8
+    },
+    "statusCode": 200
+  }
+}
