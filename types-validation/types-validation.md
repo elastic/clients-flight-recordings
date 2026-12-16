@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.5.8-SNAPSHOT`  
-Elasticsearch build hash: `4baff8c26beb3875f91026ccf2e6509d07e76cff`
+Elasticsearch build hash: `1e94213a243c6e8469a6a6b124b3af02a436d6b4`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Elasticsearch build hash: `4baff8c26beb3875f91026ccf2e6509d07e76cff`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `search` | :red_circle: | 3250/3285 | 3285/3285 | stable | undefined |  |
+| `search` | :red_circle: | 3277/3312 | 3312/3312 | stable | undefined |  |
 | `indices.get_mapping` | :red_circle: | 277/277 | 241/277 | stable | undefined |  |
 | `watcher.get_watch` | :red_circle: | 42/42 | 39/42 | stable | undefined |  |
 | `watcher.put_watch` | :red_circle: | 56/60 | 60/60 | stable | undefined |  |
@@ -194,7 +194,7 @@ Elasticsearch build hash: `4baff8c26beb3875f91026ccf2e6509d07e76cff`
 | `render_search_template` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `scripts_painless_execute` | :green_circle: | 4/4 | 4/4 | experimental | undefined |  |
 | `scroll` | :green_circle: | 72/72 | 23/23 | stable | undefined |  |
-| `search` | :red_circle: | 3250/3285 | 3285/3285 | stable | undefined |  |
+| `search` | :red_circle: | 3277/3312 | 3312/3312 | stable | undefined |  |
 | `search_mvt` | :green_circle: | 34/34 | 0/0 | stable | undefined |  |
 | `search_shards` | :green_circle: | 8/8 | 8/8 | stable | undefined |  |
 | `search_template` | :green_circle: | 2/2 | 1/1 | stable | undefined |  |
