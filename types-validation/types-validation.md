@@ -1,7 +1,7 @@
 ## Summary
 
-Elasticsearch version: `undefined`  
-Elasticsearch build hash: `undefined`
+Elasticsearch version: `9.6.1-SNAPSHOT`  
+Elasticsearch build hash: `24931b06d9d99d95dbd5e7bd4899cef2104a4022`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
