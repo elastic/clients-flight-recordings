@@ -1,0 +1,67 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "A column of the query named _doc does not replace the document NESTED_EXPAND reads",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM nested_expand | EVAL _doc = CONCAT(id, \"-user\") | NESTED_EXPAND items | KEEP _doc, items.qty | SORT items.qty | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 16 Dec 2026 11:17:11 GMT",
+      "took-nanos": "12900029",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-fb56f53ad97c278ab35d0f6b4b941305e0188b30 \"Line 1:27: Column name [_doc] starts with [_], which is reserved for internal columns\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_doc",
+          "type": "keyword"
+        },
+        {
+          "name": "items.qty",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1797419831368,
+      "cpu_nanos": 1434910,
+      "documents_found": 2,
+      "driver_nanos": 1327158,
+      "expiration_time_in_millis": 1797851831343,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 26,
+      "search_cpu_nanos": 3045379,
+      "search_load_nanos": 3672676,
+      "search_peak_memory_bytes": 345988,
+      "search_waiting_nanos": 62463,
+      "start_time_in_millis": 1797419831356,
+      "took": 12,
+      "values": [
+        [
+          "1-user",
+          1
+        ],
+        [
+          "1-user",
+          2
+        ],
+        [
+          "2-user",
+          null
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}
