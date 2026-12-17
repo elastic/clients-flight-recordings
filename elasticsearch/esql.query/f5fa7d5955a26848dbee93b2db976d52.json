@@ -1,0 +1,76 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/298_unmapped_load_all_columnar.yml",
+  "name": "standard leg loads unmapped from source, columnar leg yields null",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM unmapped-idx-std, unmapped-idx-col METADATA _index | SORT foo NULLS LAST, bar NULLS LAST | LIMIT 5"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Thu, 17 Dec 2026 11:21:06 GMT",
+      "took-nanos": "10124339",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "bar",
+          "type": "keyword"
+        },
+        {
+          "name": "foo",
+          "type": "keyword"
+        },
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "_unmapped_fields",
+          "type": "_source"
+        }
+      ],
+      "completion_time_in_millis": 1797506466192,
+      "cpu_nanos": 2378119,
+      "documents_found": 2,
+      "driver_nanos": 2245975,
+      "expiration_time_in_millis": 1797938466119,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 20,
+      "search_cpu_nanos": 3717926,
+      "search_load_nanos": 4373463,
+      "search_peak_memory_bytes": 383584,
+      "search_waiting_nanos": 404481,
+      "start_time_in_millis": 1797506466182,
+      "took": 10,
+      "values": [
+        [
+          "b1",
+          "a1",
+          "unmapped-idx-std",
+          {
+            "bar": "b1"
+          }
+        ],
+        [
+          "b2",
+          null,
+          "unmapped-idx-col",
+          null
+        ]
+      ],
+      "values_loaded": 6
+    },
+    "statusCode": 200
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/26_aggs_bucket.yml",
+  "name": "BUCKET column metadata in columnar response",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "columnar": true,
+        "query": "SET column_metadata=true; FROM test_dates | STATS c=COUNT(*) BY bucket=BUCKET(date, 1 month)"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Thu, 17 Dec 2026 11:18:14 GMT",
+      "took-nanos": "10943169",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-8d418b876b7bff19e82c4b4403b6f461d692c0b8 \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "_meta": {
+            "origin": "computed",
+            "unit": "1"
+          },
+          "name": "c",
+          "type": "long"
+        },
+        {
+          "_meta": {
+            "bucket": {
+              "interval": 1,
+              "unit": "month"
+            },
+            "interval": "1 month",
+            "origin": "computed",
+            "time_zone": "UTC"
+          },
+          "name": "bucket",
+          "type": "date"
+        }
+      ],
+      "completion_time_in_millis": 1797506294026,
+      "cpu_nanos": 717264,
+      "documents_found": 1,
+      "driver_nanos": 607336,
+      "expiration_time_in_millis": 1797938293954,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 6,
+      "search_cpu_nanos": 1995254,
+      "search_load_nanos": 2405133,
+      "search_peak_memory_bytes": 52336,
+      "search_waiting_nanos": 62780,
+      "start_time_in_millis": 1797506294016,
+      "took": 10,
+      "values": [
+        [
+          1
+        ],
+        [
+          "1985-07-01T00:00:00.000Z"
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}
