@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.6.1-SNAPSHOT`  
-Elasticsearch build hash: `a64cac527be72c5b042b132475a31f63343b5a61`
+Elasticsearch build hash: `5a6037936ac08b20660ffa925e506b5372fa13c5`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Elasticsearch build hash: `a64cac527be72c5b042b132475a31f63343b5a61`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `search` | :red_circle: | 3491/3511 | 3511/3511 | stable | undefined |  |
+| `search` | :red_circle: | 3492/3512 | 3512/3512 | stable | undefined |  |
 | `indices.get` | :red_circle: | 71/71 | 70/71 | stable | undefined |  |
 | `indices.get_mapping` | :red_circle: | 289/289 | 243/289 | stable | undefined |  |
 | `watcher.get_watch` | :red_circle: | 42/42 | 39/42 | stable | undefined |  |
@@ -176,7 +176,7 @@ Elasticsearch build hash: `a64cac527be72c5b042b132475a31f63343b5a61`
 | `get_script_languages` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `get_source` | :green_circle: | 19/19 | 19/19 | stable | undefined |  |
 | `health_report` | :green_circle: | 14/14 | 14/14 | stable | undefined |  |
-| `index` | :green_circle: | 2130/2130 | 2132/2132 | stable | undefined |  |
+| `index` | :green_circle: | 2134/2134 | 2136/2136 | stable | undefined |  |
 | `info` | :green_circle: | 5/5 | 5/5 | stable | undefined |  |
 | `knn_eval` | :white_circle: | Missing test | Missing test | experimental | undefined |  |
 | `knn_search` | :green_circle: | 4/4 | 4/4 | experimental | undefined | deprecated |
@@ -189,12 +189,12 @@ Elasticsearch build hash: `a64cac527be72c5b042b132475a31f63343b5a61`
 | `ping` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `put_script` | :green_circle: | 50/50 | 50/50 | stable | undefined |  |
 | `rank_eval` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
-| `reindex` | :green_circle: | 90/90 | 89/89 | stable | undefined |  |
+| `reindex` | :green_circle: | 91/91 | 90/90 | stable | undefined |  |
 | `reindex_rethrottle` | :green_circle: | 10/10 | 10/10 | stable | undefined |  |
 | `render_search_template` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `scripts_painless_execute` | :green_circle: | 4/4 | 4/4 | experimental | undefined |  |
 | `scroll` | :green_circle: | 72/72 | 23/23 | stable | undefined |  |
-| `search` | :red_circle: | 3491/3511 | 3511/3511 | stable | undefined |  |
+| `search` | :red_circle: | 3492/3512 | 3512/3512 | stable | undefined |  |
 | `search_mvt` | :green_circle: | 34/34 | 0/0 | stable | undefined |  |
 | `search_shards` | :green_circle: | 8/8 | 8/8 | stable | undefined |  |
 | `search_template` | :green_circle: | 2/2 | 1/1 | stable | undefined |  |
@@ -407,7 +407,7 @@ Elasticsearch build hash: `a64cac527be72c5b042b132475a31f63343b5a61`
 | `put_data_source` | :green_circle: | 4/4 | 0/0 | experimental | undefined |  |
 | `put_dataset` | :green_circle: | 2/2 | 0/0 | experimental | undefined |  |
 | `put_view` | :green_circle: | 46/46 | 0/0 | stable | undefined |  |
-| `query` | :green_circle: | 783/783 | 0/0 | stable | undefined |  |
+| `query` | :green_circle: | 791/791 | 0/0 | stable | undefined |  |
 | `test_data_source_connection` | :green_circle: | 3/3 | 0/0 | experimental | undefined |  |
 | **Summary** | :green_circle: | 100% | 0% | | | |
 
@@ -525,7 +525,7 @@ Elasticsearch build hash: `a64cac527be72c5b042b132475a31f63343b5a61`
 | `put_settings` | :red_circle: | 100/102 | 102/102 | stable | undefined |  |
 | `put_template` | :red_circle: | 45/46 | 46/46 | stable | undefined | deprecated |
 | `recovery` | :green_circle: | 12/12 | 12/12 | stable | undefined |  |
-| `refresh` | :green_circle: | 551/551 | 551/551 | stable | undefined |  |
+| `refresh` | :green_circle: | 552/552 | 552/552 | stable | undefined |  |
 | `reload_search_analyzers` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
 | `remove_block` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `resolve_cluster` | :green_circle: | 13/13 | 13/13 | stable | undefined |  |
