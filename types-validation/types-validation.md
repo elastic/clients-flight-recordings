@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `8.19.27-SNAPSHOT`  
-Elasticsearch build hash: `b498ecb4c53011b35a5c83c3ded3d0051c51a0ee`
+Elasticsearch build hash: `d01429a4318a03cb1396708824913365b8168f35`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -368,7 +368,7 @@ Elasticsearch build hash: `b498ecb4c53011b35a5c83c3ded3d0051c51a0ee`
 | `async_query_delete` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `async_query_get` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `async_query_stop` | :white_circle: | Missing test | Missing test | stable | undefined |  |
-| `query` | :green_circle: | 328/328 | 0/0 | stable | undefined |  |
+| `query` | :green_circle: | 336/336 | 0/0 | stable | undefined |  |
 | **Summary** | :green_circle: | 100% | 0% | | | |
 
 [Back to top](#Summary)
