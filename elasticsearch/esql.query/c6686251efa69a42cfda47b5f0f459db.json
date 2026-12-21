@@ -1,0 +1,70 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/40_tsdb.yml",
+  "name": "FORK with counter columns missing from a branch",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM test-fork-counters | FORK (SORT @timestamp DESC | LIMIT 1 BY host | KEEP host, c_long) (STATS cnt = COUNT(*) BY host) | EVAL g = TO_GAUGE(c_long) | KEEP _fork, host, g, cnt | SORT _fork, host | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Mon, 21 Dec 2026 11:16:50 GMT",
+      "took-nanos": "12597935",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_fork",
+          "type": "keyword"
+        },
+        {
+          "name": "host",
+          "type": "keyword"
+        },
+        {
+          "name": "g",
+          "type": "long"
+        },
+        {
+          "name": "cnt",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1797851810095,
+      "cpu_nanos": 2277263,
+      "documents_found": 4,
+      "driver_nanos": 2077362,
+      "expiration_time_in_millis": 1798283809961,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 34,
+      "start_time_in_millis": 1797851810083,
+      "took": 12,
+      "values": [
+        [
+          "fork1",
+          "h1",
+          250,
+          null
+        ],
+        [
+          "fork2",
+          "h1",
+          null,
+          2
+        ]
+      ],
+      "values_loaded": 7
+    },
+    "statusCode": 200
+  }
+}
