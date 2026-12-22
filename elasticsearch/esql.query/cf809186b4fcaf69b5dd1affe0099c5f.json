@@ -1,0 +1,35 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/162_nested_field_conflicts.yml",
+  "name": "a runtime field under a nested path is a column of the parent documents",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM rt_nest, child_nest METADATA _index | KEEP _index, item.calc | SORT _index | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "237",
+      "content-type": "application/json",
+      "date": "Tue, 22 Dec 2026 11:07:25 GMT",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "error": {
+        "reason": "Found 1 problem\nline 1:57: Unknown column [item.calc]",
+        "root_cause": [
+          {
+            "reason": "Found 1 problem\nline 1:57: Unknown column [item.calc]",
+            "type": "verification_exception"
+          }
+        ],
+        "type": "verification_exception"
+      },
+      "status": 400
+    },
+    "statusCode": 400
+  }
+}
