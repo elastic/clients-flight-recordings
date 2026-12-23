@@ -1,0 +1,63 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/298_unmapped_load_all_subquery_non_loadable.yml",
+  "name": "LOAD_ALL subquery warns and nulls when unmapped sibling has an aggregate_metric_double _source value",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM (FROM idx1 METADATA _index), (FROM idx2 METADATA _index) | KEEP _index, tx | SORT _index | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 11:14:43 GMT",
+      "took-nanos": "13390284",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-745c70d22e958b98021479f83df2c4c8bc8b5c12 \"Field [tx] is unmapped in some indices and has no implicit conversion from KEYWORD; it is null in those indices\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "tx",
+          "type": "aggregate_metric_double"
+        }
+      ],
+      "completion_time_in_millis": 1798024483441,
+      "cpu_nanos": 4226743,
+      "documents_found": 2,
+      "driver_nanos": 4112708,
+      "expiration_time_in_millis": 1798456483432,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 15,
+      "search_cpu_nanos": 3750002,
+      "search_load_nanos": 4093037,
+      "search_peak_memory_bytes": 51576,
+      "search_waiting_nanos": 133004,
+      "start_time_in_millis": 1798024483428,
+      "took": 13,
+      "values": [
+        [
+          "idx1",
+          "{\"min\":1.0,\"max\":3.0,\"sum\":10.1,\"value_count\":5}"
+        ],
+        [
+          "idx2",
+          null
+        ]
+      ],
+      "values_loaded": 6
+    },
+    "statusCode": 200
+  }
+}

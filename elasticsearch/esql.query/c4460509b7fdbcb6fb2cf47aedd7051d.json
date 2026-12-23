@@ -1,0 +1,58 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "An expansion through a copy of a collection has no keys of its flattened children",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_copied_keys | EVAL saved = items | EVAL items.attrs.size = \"x\" | WHERE items.attrs.size == \"x\" | EVAL saved.attrs.size = \"sentinel\" | NESTED_EXPAND saved | KEEP saved.qty, saved.attrs.size | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 11:13:37 GMT",
+      "took-nanos": "9931382",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "saved.qty",
+          "type": "long"
+        },
+        {
+          "name": "saved.attrs.size",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798024416999,
+      "cpu_nanos": 720058,
+      "documents_found": 1,
+      "driver_nanos": 644025,
+      "expiration_time_in_millis": 1798456416986,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 9,
+      "search_cpu_nanos": 2013956,
+      "search_load_nanos": 2300265,
+      "search_peak_memory_bytes": 48440,
+      "search_waiting_nanos": 102666,
+      "start_time_in_millis": 1798024416990,
+      "took": 9,
+      "values": [
+        [
+          1,
+          "sentinel"
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}

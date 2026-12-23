@@ -1,7 +1,7 @@
 ## Summary
 
 Elasticsearch version: `9.7.0-SNAPSHOT`  
-Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
+Elasticsearch build hash: `745c70d22e958b98021479f83df2c4c8bc8b5c12`
 
 | Total types | Validated | Failing | Missing test | Missing types |
 | --- | --- | --- | --- | --- |
@@ -43,9 +43,9 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `indices.put_mapping` | :red_circle: | 177/182 | 185/185 | stable | undefined |  |
 | `ml.get_datafeeds` | :red_circle: | 24/24 | 16/24 | stable | undefined |  |
 | `indices.stats` | :red_circle: | 153/153 | 43/152 | stable | undefined |  |
-| `indices.create` | :red_circle: | 1846/1990 | 1990/1990 | stable | undefined |  |
+| `indices.create` | :red_circle: | 1852/1996 | 1996/1996 | stable | undefined |  |
 | `cluster.stats` | :red_circle: | 28/28 | 0/28 | stable | undefined |  |
-| `xpack.usage` | :red_circle: | 112/112 | 3/108 | stable | undefined |  |
+| `xpack.usage` | :red_circle: | 112/112 | 2/108 | stable | undefined |  |
 | `indices.put_index_template` | :red_circle: | 212/218 | 218/218 | stable | undefined |  |
 | `indices.get_settings` | :red_circle: | 112/112 | 80/112 | stable | undefined |  |
 | `indices.put_settings` | :red_circle: | 100/102 | 102/102 | stable | undefined |  |
@@ -158,7 +158,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
-| `bulk` | :green_circle: | 811/811 | 829/829 | stable | undefined |  |
+| `bulk` | :green_circle: | 815/815 | 833/833 | stable | undefined |  |
 | `cancel_reindex` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `capabilities` | :green_circle: | 2/2 | 2/2 | experimental | undefined |  |
 | `clear_scroll` | :green_circle: | 17/17 | 17/17 | stable | undefined |  |
@@ -411,7 +411,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `put_data_source` | :green_circle: | 7/7 | 0/0 | experimental | undefined |  |
 | `put_dataset` | :green_circle: | 5/5 | 0/0 | experimental | undefined |  |
 | `put_view` | :green_circle: | 55/55 | 0/0 | stable | undefined |  |
-| `query` | :red_circle: | 1251/1254 | 0/0 | stable | undefined |  |
+| `query` | :red_circle: | 1263/1266 | 0/0 | stable | undefined |  |
 | `test_data_source_connection` | :green_circle: | 3/3 | 0/0 | experimental | undefined |  |
 | **Summary** | :red_circle: | 99.8% | 0% | | | |
 
@@ -479,7 +479,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `clear_cache` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `clone` | :green_circle: | 5/5 | 5/5 | stable | undefined |  |
 | `close` | :green_circle: | 51/51 | 51/51 | stable | undefined |  |
-| `create` | :red_circle: | 1846/1990 | 1990/1990 | stable | undefined |  |
+| `create` | :red_circle: | 1852/1996 | 1996/1996 | stable | undefined |  |
 | `create_data_stream` | :green_circle: | 163/163 | 163/163 | stable | undefined |  |
 | `create_from` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `data_streams_stats` | :green_circle: | 9/9 | 9/9 | stable | undefined |  |
@@ -873,7 +873,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `activate_user_profile` | :green_circle: | 11/11 | 11/11 | stable | undefined |  |
-| `authenticate` | :green_circle: | 56/56 | 56/56 | stable | undefined |  |
+| `authenticate` | :green_circle: | 57/57 | 57/57 | stable | undefined |  |
 | `bulk_delete_role` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `bulk_put_role` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
 | `bulk_update_api_keys` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
@@ -886,7 +886,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `clone_api_key` | :white_circle: | Missing test | Missing test | experimental | undefined |  |
 | `create_api_key` | :green_circle: | 93/93 | 84/84 | stable | undefined |  |
 | `create_cross_cluster_api_key` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
-| `create_service_token` | :green_circle: | 27/27 | 27/27 | stable | undefined |  |
+| `create_service_token` | :green_circle: | 28/28 | 28/28 | stable | undefined |  |
 | `delegate_pki` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `delete_privileges` | :green_circle: | 6/6 | 6/6 | stable | undefined |  |
 | `delete_role` | :green_circle: | 8/8 | 8/8 | stable | undefined |  |
@@ -905,7 +905,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `get_privileges` | :green_circle: | 12/12 | 12/12 | stable | undefined |  |
 | `get_role` | :green_circle: | 25/25 | 25/25 | stable | undefined |  |
 | `get_role_mapping` | :green_circle: | 18/18 | 10/10 | stable | undefined |  |
-| `get_service_accounts` | :red_circle: | 26/26 | 24/26 | stable | undefined |  |
+| `get_service_accounts` | :red_circle: | 30/30 | 26/30 | stable | undefined |  |
 | `get_service_credentials` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `get_settings` | :green_circle: | 3/3 | 3/3 | stable | undefined |  |
 | `get_stats` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
@@ -925,10 +925,10 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `put_role` | :green_circle: | 44/44 | 43/43 | stable | undefined |  |
 | `put_role_mapping` | :green_circle: | 2/2 | 11/11 | stable | undefined |  |
 | `put_user` | :green_circle: | 49/49 | 48/48 | stable | undefined |  |
-| `put_user_managed_service_account` | :red_circle: | 35/43 | 43/43 | stable | undefined |  |
+| `put_user_managed_service_account` | :red_circle: | 36/50 | 50/50 | stable | undefined |  |
 | `query_api_keys` | :green_circle: | 14/14 | 14/14 | stable | undefined |  |
 | `query_role` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
-| `query_service_accounts` | :red_circle: | 35/35 | 31/35 | experimental | undefined |  |
+| `query_service_accounts` | :red_circle: | 39/39 | 33/39 | experimental | undefined |  |
 | `query_user` | :green_circle: | 4/4 | 4/4 | stable | undefined |  |
 | `saml_authenticate` | :white_circle: | Missing test | Missing test | stable | undefined |  |
 | `saml_complete_logout` | :white_circle: | Missing test | Missing test | stable | undefined |  |
@@ -941,7 +941,7 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | `update_cross_cluster_api_key` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
 | `update_settings` | :green_circle: | 2/2 | 2/2 | stable | undefined |  |
 | `update_user_profile_data` | :green_circle: | 1/1 | 1/1 | stable | undefined |  |
-| **Summary** | :red_circle: | 98.9% | 99.2% | | | |
+| **Summary** | :red_circle: | 98.2% | 98.7% | | | |
 
 [Back to top](#Summary)
 
@@ -1122,8 +1122,8 @@ Elasticsearch build hash: `b80310aae1858189b6a05cab1ba89d5ea91cd698`
 | API | Status | Request | Response | Stability | Visibility | Meta |
 | --- | --- | --- | --- | --- | --- | --- |
 | `info` | :green_circle: | 8/8 | 4/4 | stable | undefined |  |
-| `usage` | :red_circle: | 112/112 | 3/108 | stable | undefined |  |
-| **Summary** | :red_circle: | 100% | 6.3% | | | |
+| `usage` | :red_circle: | 112/112 | 2/108 | stable | undefined |  |
+| **Summary** | :red_circle: | 100% | 5.4% | | | |
 
 [Back to top](#Summary)
 

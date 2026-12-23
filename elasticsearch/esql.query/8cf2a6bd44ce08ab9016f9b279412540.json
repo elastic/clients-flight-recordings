@@ -1,0 +1,78 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "Full-text matching on an expanded child searches the child documents around a LOOKUP JOIN, a FORK and a subquery",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_around | FORK (NESTED_EXPAND items | WHERE MATCH(items.note, \"hello\") | KEEP id, items.note) (NESTED_EXPAND items | WHERE NOT MATCH(items.note, \"hello\") | KEEP id, items.note) | SORT _fork, id, items.note | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Wed, 23 Dec 2026 11:13:58 GMT",
+      "took-nanos": "17834648",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "items.note",
+          "type": "text"
+        },
+        {
+          "name": "_fork",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798024438651,
+      "cpu_nanos": 3108096,
+      "documents_found": 6,
+      "driver_nanos": 2861318,
+      "expiration_time_in_millis": 1798456438599,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 78,
+      "search_cpu_nanos": 5953415,
+      "search_load_nanos": 9429861,
+      "search_peak_memory_bytes": 392295,
+      "search_waiting_nanos": 192285,
+      "start_time_in_millis": 1798024438634,
+      "took": 17,
+      "values": [
+        [
+          "a",
+          "hello world",
+          "fork1"
+        ],
+        [
+          "b",
+          "say Hello there",
+          "fork1"
+        ],
+        [
+          "a",
+          "goodbye",
+          "fork2"
+        ],
+        [
+          "c",
+          null,
+          "fork2"
+        ]
+      ],
+      "values_loaded": 6
+    },
+    "statusCode": 200
+  }
+}
