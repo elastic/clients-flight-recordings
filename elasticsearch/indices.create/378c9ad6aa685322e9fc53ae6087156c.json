@@ -1,0 +1,49 @@
+{
+  "api": "indices.create",
+  "file": "/test/free/mapping/90_columnar_ignore_dynamic_beyond_limit.yml",
+  "name": "columnar: ignore_dynamic_beyond_limit true is ignored and a dynamic field beyond the limit is rejected",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "mappings": {
+          "properties": {
+            "known": {
+              "type": "keyword"
+            },
+            "other": {
+              "type": "keyword"
+            }
+          }
+        },
+        "settings": {
+          "index": {
+            "mapping": {
+              "total_fields": {
+                "ignore_dynamic_beyond_limit": true,
+                "limit": 2
+              }
+            },
+            "mode": "columnar"
+          }
+        }
+      },
+      "index": "test_columnar_beyond_limit"
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "85",
+      "content-type": "application/json",
+      "date": "Fri, 25 Dec 2026 10:31:58 GMT",
+      "warning": "299 Elasticsearch-9.7.0-dbe3186e1c5fa21fc650588de745ab75cd8ef17e \"[index.mapping.total_fields.ignore_dynamic_beyond_limit: true] is ignored in columnar index modes, because fields beyond the limit can't be kept in _source. Documents that exceed the limit are rejected instead.\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "acknowledged": true,
+      "index": "test_columnar_beyond_limit",
+      "shards_acknowledged": true
+    },
+    "statusCode": 200
+  }
+}

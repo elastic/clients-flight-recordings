@@ -1,0 +1,68 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "Full-text matching on an expanded child searches the child documents around a LOOKUP JOIN, a FORK and a subquery",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_around | NESTED_EXPAND items | WHERE MATCH(items.note, \"hello\") | LOOKUP JOIN ne_around_labels ON id | KEEP id, items.note, label | SORT id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Fri, 25 Dec 2026 11:15:33 GMT",
+      "took-nanos": "12146343",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "items.note",
+          "type": "text"
+        },
+        {
+          "name": "label",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798197333734,
+      "cpu_nanos": 2418318,
+      "documents_found": 3,
+      "driver_nanos": 1878627,
+      "expiration_time_in_millis": 1798629333733,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 35,
+      "search_cpu_nanos": 3912350,
+      "search_load_nanos": 4470864,
+      "search_peak_memory_bytes": 374546,
+      "search_waiting_nanos": 187865,
+      "start_time_in_millis": 1798197333722,
+      "took": 12,
+      "values": [
+        [
+          "a",
+          "hello world",
+          "first"
+        ],
+        [
+          "b",
+          "say Hello there",
+          "second"
+        ]
+      ],
+      "values_loaded": 3
+    },
+    "statusCode": 200
+  }
+}

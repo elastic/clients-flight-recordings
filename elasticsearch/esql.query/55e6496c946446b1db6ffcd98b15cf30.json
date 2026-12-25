@@ -1,0 +1,58 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "An expansion through a copy of a collection has no keys of its flattened children",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_copied_keys | EVAL saved = items | EVAL items.attrs.geo.size = \"x\" | WHERE items.attrs.geo.size == \"x\" | EVAL saved.attrs.geo.size = \"sentinel\" | NESTED_EXPAND saved | KEEP saved.qty, saved.attrs.geo.size | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Fri, 25 Dec 2026 11:15:10 GMT",
+      "took-nanos": "9415673",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "saved.qty",
+          "type": "long"
+        },
+        {
+          "name": "saved.attrs.geo.size",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798197310093,
+      "cpu_nanos": 717567,
+      "documents_found": 1,
+      "driver_nanos": 636790,
+      "expiration_time_in_millis": 1798629309915,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 9,
+      "search_cpu_nanos": 2295294,
+      "search_load_nanos": 2704811,
+      "search_peak_memory_bytes": 48440,
+      "search_waiting_nanos": 54579,
+      "start_time_in_millis": 1798197310084,
+      "took": 9,
+      "values": [
+        [
+          1,
+          "sentinel"
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}

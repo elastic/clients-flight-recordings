@@ -1,0 +1,57 @@
+{
+  "api": "indices.create",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "Full-text matching on a text child whose analyzer is defined in the index settings uses that analyzer",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "mappings": {
+          "properties": {
+            "id": {
+              "type": "keyword"
+            },
+            "items": {
+              "properties": {
+                "note": {
+                  "analyzer": "whole_value",
+                  "type": "text"
+                }
+              },
+              "type": "nested"
+            }
+          }
+        },
+        "settings": {
+          "analysis": {
+            "analyzer": {
+              "whole_value": {
+                "filter": [
+                  "lowercase"
+                ],
+                "tokenizer": "keyword",
+                "type": "custom"
+              }
+            }
+          },
+          "number_of_shards": 1
+        }
+      },
+      "index": "ne_match_local"
+    }
+  },
+  "response": {
+    "headers": {
+      "content-length": "73",
+      "content-type": "application/json",
+      "date": "Fri, 25 Dec 2026 11:15:39 GMT",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "acknowledged": true,
+      "index": "ne_match_local",
+      "shards_acknowledged": true
+    },
+    "statusCode": 200
+  }
+}
