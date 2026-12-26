@@ -1,0 +1,73 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/40_tsdb.yml",
+  "name": "TS Command grouping on text field",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "TS test-text-field\n| STATS max = max(k8s.pod.network.rx) BY text_field, bucket = bucket(@timestamp,1hour)\n| SORT max, text_field\n| LIMIT 3\n"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 26 Dec 2026 11:16:07 GMT",
+      "took-nanos": "34979419",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "max",
+          "type": "integer"
+        },
+        {
+          "name": "text_field",
+          "type": "text"
+        },
+        {
+          "name": "bucket",
+          "type": "date"
+        }
+      ],
+      "completion_time_in_millis": 1798283767948,
+      "cpu_nanos": 7766221,
+      "documents_found": 8,
+      "driver_nanos": 8216457,
+      "expiration_time_in_millis": 1798715767805,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 83,
+      "search_cpu_nanos": 11790693,
+      "search_load_nanos": 12939054,
+      "search_peak_memory_bytes": 612780,
+      "search_waiting_nanos": 55440,
+      "start_time_in_millis": 1798283767914,
+      "took": 34,
+      "values": [
+        [
+          530575198,
+          "we are just overflowing with text",
+          "2021-04-28T16:00:00.000Z"
+        ],
+        [
+          530600088,
+          "is this text?",
+          "2021-04-28T17:00:00.000Z"
+        ],
+        [
+          530604797,
+          "why cant i hold all these text",
+          "2021-04-28T18:00:00.000Z"
+        ]
+      ],
+      "values_loaded": 32
+    },
+    "statusCode": 200
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/40_tsdb.yml",
+  "name": "FORK with counter columns missing from a branch",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM test-fork-counters | FORK (SORT @timestamp DESC | LIMIT 1 BY host | KEEP host, c_long, c_int, c_double) (STATS cnt = COUNT(*) BY host) | SORT _fork, host | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 26 Dec 2026 11:16:43 GMT",
+      "took-nanos": "23690137",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "host",
+          "type": "keyword"
+        },
+        {
+          "name": "c_long",
+          "type": "counter_long"
+        },
+        {
+          "name": "c_int",
+          "type": "counter_integer"
+        },
+        {
+          "name": "c_double",
+          "type": "counter_double"
+        },
+        {
+          "name": "_fork",
+          "type": "keyword"
+        },
+        {
+          "name": "cnt",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1798283803786,
+      "cpu_nanos": 3722671,
+      "documents_found": 4,
+      "driver_nanos": 3476945,
+      "expiration_time_in_millis": 1798715803642,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 29,
+      "search_cpu_nanos": 4718398,
+      "search_load_nanos": 6485816,
+      "search_peak_memory_bytes": 917256,
+      "search_waiting_nanos": 1724581,
+      "start_time_in_millis": 1798283803763,
+      "took": 23,
+      "values": [
+        [
+          "h1",
+          250,
+          25,
+          3.5,
+          "fork1",
+          null
+        ],
+        [
+          "h1",
+          null,
+          null,
+          null,
+          "fork2",
+          2
+        ]
+      ],
+      "values_loaded": 9
+    },
+    "statusCode": 200
+  }
+}

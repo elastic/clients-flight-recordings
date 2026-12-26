@@ -1,0 +1,57 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/264_unmapped_fields_resolved_by_shard.yml",
+  "name": "a multi-valued field read from _source warns as it does after loading",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"load\"; FROM mapped,mv_unmapped METADATA _id | WHERE k == \"a\" | KEEP _id | SORT _id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 26 Dec 2026 11:08:19 GMT",
+      "took-nanos": "21277155",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-fe03a021f21ca2e45ed97f5685d4c0a52f13d4e8 \"Line 1:74: evaluation of [k == \\\"a\\\"] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-fe03a021f21ca2e45ed97f5685d4c0a52f13d4e8 \"Line 1:74: java.lang.IllegalArgumentException: single-value function encountered multi-value\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "_id",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798283299765,
+      "cpu_nanos": 2065652,
+      "documents_found": 3,
+      "driver_nanos": 1938226,
+      "expiration_time_in_millis": 1798715299701,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 26,
+      "search_cpu_nanos": 3744010,
+      "search_load_nanos": 4358455,
+      "search_peak_memory_bytes": 385690,
+      "search_waiting_nanos": 9927610,
+      "start_time_in_millis": 1798283299744,
+      "took": 21,
+      "values": [
+        [
+          "m1"
+        ],
+        [
+          "v2"
+        ]
+      ],
+      "values_loaded": 6
+    },
+    "statusCode": 200
+  }
+}
