@@ -1,0 +1,551 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/270_unmapped_load_on_aliases.yml",
+  "name": "profile includes unmapped load mode",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "profile": true,
+        "query": "SET unmapped_fields=\"load\"; FROM alias-test-both | KEEP message, event_duration, status | SORT message"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "took-nanos": "9583043",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.5.10-d07ca578fe3583d205873662c637bf154acc2af8 \"No limit defined, adding default limit of [1000]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 324,
+      "columns": [
+        {
+          "name": "message",
+          "type": "keyword"
+        },
+        {
+          "name": "event_duration",
+          "type": "long"
+        },
+        {
+          "name": "status",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798368616724,
+      "cpu_nanos": 1967022,
+      "documents_found": 5,
+      "expiration_time_in_millis": 1798800616540,
+      "is_partial": false,
+      "profile": {
+        "analysis": {
+          "start_millis": 1798368616717,
+          "stop_millis": 1798368616717,
+          "took_millis": 0,
+          "took_nanos": 596418
+        },
+        "dataset_resolution": {
+          "start_millis": 1798368616716,
+          "stop_millis": 1798368616716,
+          "took_millis": 0,
+          "took_nanos": 5538
+        },
+        "drivers": [
+          {
+            "bytes_read": 68,
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "cpu_nanos": 690402,
+            "description": "data",
+            "documents_found": 5,
+            "iterations": 4,
+            "node_name": "localhost",
+            "operators": [
+              {
+                "operator": "LuceneTopNSourceOperator[shards = [alias-test-full:0,alias-test-partial:0], maxPageSize = 3971, limit = 1000, needsScore = false, sorts = [{\"message\":{\"order\":\"asc\",\"missing\":\"_last\",\"unmapped_type\":\"keyword\"}}]]",
+                "status": {
+                  "bytes_read": 36,
+                  "current": 2147483647,
+                  "pages_emitted": 2,
+                  "partitioning_strategies": {
+                    "alias-test-full:0": "SHARD",
+                    "alias-test-partial:0": "SHARD"
+                  },
+                  "process_nanos": 254838,
+                  "processed_queries": [
+                    "*:*"
+                  ],
+                  "processed_shards": [
+                    "alias-test-full:0",
+                    "alias-test-partial:0"
+                  ],
+                  "processed_slices": 2,
+                  "rows_emitted": 5,
+                  "slice_index": 0,
+                  "slice_max": 0,
+                  "slice_min": 0,
+                  "total_slices": 2
+                }
+              },
+              {
+                "operator": "ValuesSourceReaderOperator[fields = [message]]",
+                "status": {
+                  "bytes_read": 32,
+                  "pages_emitted": 2,
+                  "pages_received": 2,
+                  "process_nanos": 269273,
+                  "readers_built": {
+                    "message:column_at_a_time:BytesRefsFromOrds.Singleton": 2
+                  },
+                  "rows_emitted": 5,
+                  "rows_received": 5,
+                  "source_bytes_loaded": 0,
+                  "source_docs_loaded": 0,
+                  "source_field_reads": 0,
+                  "values_loaded": 5
+                }
+              },
+              {
+                "operator": "ProjectOperator[projection = [0, 1]]",
+                "status": {
+                  "pages_processed": 2,
+                  "process_nanos": 2983,
+                  "rows_emitted": 5,
+                  "rows_received": 5
+                }
+              },
+              {
+                "operator": "ExchangeSinkOperator",
+                "status": {
+                  "pages_received": 2,
+                  "rows_received": 5
+                }
+              }
+            ],
+            "read_nanos": 0,
+            "rows_emitted": 15,
+            "sleeps": {
+              "counts": {
+              },
+              "first": [
+              ],
+              "last": [
+              ]
+            },
+            "start_millis": 1798368616720,
+            "stop_millis": 1798368616722,
+            "took_nanos": 2288333,
+            "values_loaded": 5
+          },
+          {
+            "bytes_read": 0,
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "cpu_nanos": 59873,
+            "description": "data",
+            "documents_found": 0,
+            "iterations": 1,
+            "node_name": "localhost",
+            "operators": [
+              {
+                "operator": "LuceneTopNSourceOperator[shards = [alias-test-full:0,alias-test-partial:0], maxPageSize = 3971, limit = 1000, needsScore = false, sorts = [{\"message\":{\"order\":\"asc\",\"missing\":\"_last\",\"unmapped_type\":\"keyword\"}}]]",
+                "status": {
+                  "bytes_read": 0,
+                  "current": 0,
+                  "pages_emitted": 0,
+                  "partitioning_strategies": {
+                    "alias-test-full:0": "SHARD",
+                    "alias-test-partial:0": "SHARD"
+                  },
+                  "process_nanos": 7399,
+                  "processed_queries": [
+                  ],
+                  "processed_shards": [
+                  ],
+                  "processed_slices": 0,
+                  "rows_emitted": 0,
+                  "slice_index": 0,
+                  "slice_max": 0,
+                  "slice_min": 0,
+                  "total_slices": 2
+                }
+              },
+              {
+                "operator": "ValuesSourceReaderOperator[fields = [message]]",
+                "status": {
+                  "bytes_read": 0,
+                  "pages_emitted": 0,
+                  "pages_received": 0,
+                  "process_nanos": 0,
+                  "readers_built": {
+                  },
+                  "rows_emitted": 0,
+                  "rows_received": 0,
+                  "source_bytes_loaded": 0,
+                  "source_docs_loaded": 0,
+                  "source_field_reads": 0,
+                  "values_loaded": 0
+                }
+              },
+              {
+                "operator": "ProjectOperator[projection = [0, 1]]",
+                "status": {
+                  "pages_processed": 0,
+                  "process_nanos": 0,
+                  "rows_emitted": 0,
+                  "rows_received": 0
+                }
+              },
+              {
+                "operator": "ExchangeSinkOperator",
+                "status": {
+                  "pages_received": 0,
+                  "rows_received": 0
+                }
+              }
+            ],
+            "read_nanos": 0,
+            "rows_emitted": 0,
+            "sleeps": {
+              "counts": {
+              },
+              "first": [
+              ],
+              "last": [
+              ]
+            },
+            "start_millis": 1798368616720,
+            "stop_millis": 1798368616723,
+            "took_nanos": 2883532,
+            "values_loaded": 0
+          },
+          {
+            "bytes_read": 256,
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "cpu_nanos": 1038738,
+            "description": "node_reduce",
+            "documents_found": 0,
+            "iterations": 6,
+            "node_name": "localhost",
+            "operators": [
+              {
+                "operator": "ExchangeSourceOperator",
+                "status": {
+                  "pages_emitted": 2,
+                  "pages_waiting": 0,
+                  "rows_emitted": 5
+                }
+              },
+              {
+                "operator": "TopNOperator[count=null, elementTypes=[DOC, BYTES_REF], encoders=[Doc, Utf8Asc], sortOrders=[SortOrder[channel=1, asc=true, nullsFirst=false]], inputOrdering=SORTED]",
+                "status": {
+                  "emit_nanos": 69913,
+                  "min_competitive_updates": 0,
+                  "occupied_rows": 0,
+                  "pages_emitted": 1,
+                  "pages_received": 2,
+                  "ram_bytes_used": 264,
+                  "ram_used": "264b",
+                  "receive_nanos": 77337,
+                  "rows_emitted": 5,
+                  "rows_received": 5
+                }
+              },
+              {
+                "operator": "ValuesSourceReaderOperator[fields = [event_duration, status]]",
+                "status": {
+                  "bytes_read": 256,
+                  "converters_used": {
+                    "event_duration:ToLongFromStringEvaluator[in=load]": 1,
+                    "event_duration:load": 1
+                  },
+                  "pages_emitted": 1,
+                  "pages_received": 1,
+                  "process_nanos": 640730,
+                  "readers_built": {
+                    "event_duration:column_at_a_time:LongsFromDocValues.Singleton": 1,
+                    "event_duration:column_at_a_time:null": 1,
+                    "event_duration:row_stride:UnmappedKeywordBlockLoader.Reader[event_duration]": 1,
+                    "status:column_at_a_time:BytesRefsFromOrds.Singleton": 1,
+                    "status:column_at_a_time:null": 1,
+                    "status:row_stride:UnmappedKeywordBlockLoader.Reader[status]": 1,
+                    "stored_fields[requires_source:true, fields:0, sequential: false]": 1
+                  },
+                  "rows_emitted": 5,
+                  "rows_received": 5,
+                  "source_bytes_loaded": 4,
+                  "source_docs_loaded": 2,
+                  "source_field_reads": 4,
+                  "values_loaded": 6
+                }
+              },
+              {
+                "operator": "ProjectOperator[projection = [2, 1, 3]]",
+                "status": {
+                  "pages_processed": 1,
+                  "process_nanos": 28379,
+                  "rows_emitted": 5,
+                  "rows_received": 5
+                }
+              },
+              {
+                "operator": "ExchangeSinkOperator",
+                "status": {
+                  "pages_received": 1,
+                  "rows_received": 5
+                }
+              }
+            ],
+            "read_nanos": 0,
+            "rows_emitted": 20,
+            "sleeps": {
+              "counts": {
+                "exchange empty": 3
+              },
+              "first": [
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616721,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#3]",
+                  "wake_millis": 1798368616722
+                },
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616722,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#4]",
+                  "wake_millis": 1798368616722
+                },
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616722,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#3]",
+                  "wake_millis": 1798368616723
+                }
+              ],
+              "last": [
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616721,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#3]",
+                  "wake_millis": 1798368616722
+                },
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616722,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#4]",
+                  "wake_millis": 1798368616722
+                },
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616722,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#3]",
+                  "wake_millis": 1798368616723
+                }
+              ]
+            },
+            "start_millis": 1798368616721,
+            "stop_millis": 1798368616724,
+            "took_nanos": 2871026,
+            "values_loaded": 6
+          },
+          {
+            "bytes_read": 0,
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "cpu_nanos": 178009,
+            "description": "final",
+            "documents_found": 0,
+            "iterations": 4,
+            "node_name": "localhost",
+            "operators": [
+              {
+                "operator": "ExchangeSourceOperator",
+                "status": {
+                  "pages_emitted": 1,
+                  "pages_waiting": 0,
+                  "rows_emitted": 5
+                }
+              },
+              {
+                "operator": "TopNOperator[count=null, elementTypes=[LONG, BYTES_REF, BYTES_REF], encoders=[DefaultAsc, Utf8Asc, Utf8Asc], sortOrders=[SortOrder[channel=1, asc=true, nullsFirst=false]], inputOrdering=SORTED]",
+                "status": {
+                  "emit_nanos": 58158,
+                  "min_competitive_updates": 0,
+                  "occupied_rows": 0,
+                  "pages_emitted": 1,
+                  "pages_received": 1,
+                  "ram_bytes_used": 280,
+                  "ram_used": "280b",
+                  "receive_nanos": 37494,
+                  "rows_emitted": 5,
+                  "rows_received": 5
+                }
+              },
+              {
+                "operator": "ProjectOperator[projection = [1, 0, 2]]",
+                "status": {
+                  "pages_processed": 1,
+                  "process_nanos": 1628,
+                  "rows_emitted": 5,
+                  "rows_received": 5
+                }
+              },
+              {
+                "operator": "OutputOperator[columns = [message, event_duration, status]]"
+              }
+            ],
+            "read_nanos": 0,
+            "rows_emitted": 15,
+            "sleeps": {
+              "counts": {
+                "exchange empty": 2
+              },
+              "first": [
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616718,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#1]",
+                  "wake_millis": 1798368616724
+                },
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616724,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#4]",
+                  "wake_millis": 1798368616724
+                }
+              ],
+              "last": [
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616718,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#1]",
+                  "wake_millis": 1798368616724
+                },
+                {
+                  "reason": "exchange empty",
+                  "sleep_millis": 1798368616724,
+                  "thread_name": "elasticsearch[localhost][esql_worker][T#4]",
+                  "wake_millis": 1798368616724
+                }
+              ]
+            },
+            "start_millis": 1798368616718,
+            "stop_millis": 1798368616724,
+            "took_nanos": 6267121,
+            "values_loaded": 0
+          }
+        ],
+        "enrich_resolution": {
+          "start_millis": 1798368616717,
+          "stop_millis": 1798368616717,
+          "took_millis": 0,
+          "took_nanos": 4977
+        },
+        "field_caps_calls": 1,
+        "indices_resolution": {
+          "start_millis": 1798368616716,
+          "stop_millis": 1798368616717,
+          "took_millis": 1,
+          "took_nanos": 630277
+        },
+        "inference_resolution": {
+          "start_millis": 1798368616717,
+          "stop_millis": 1798368616717,
+          "took_millis": 0,
+          "took_nanos": 4873
+        },
+        "minimumTransportVersion": 9458025,
+        "parsing": {
+          "start_millis": 1798368616715,
+          "stop_millis": 1798368616716,
+          "took_millis": 1,
+          "took_nanos": 476627
+        },
+        "planning": {
+          "start_millis": 1798368616715,
+          "stop_millis": 1798368616718,
+          "took_millis": 3,
+          "took_nanos": 2742510
+        },
+        "plans": [
+          {
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "description": "data",
+            "logical_optimization_nanos": 186456,
+            "logical_plan": "Project[[_doc{f}#4131, message{f}#4129]]\n\\_TopN[[Order[message{f}#4129,ASC,LAST]],1000[INTEGER],false]\n  \\_EsRelation[alias-test-both][alias-test-full=STANDARD, alias-test-partial=STANDARD][_doc{f}#4131, event_duration{f}#4128, message{f}#41..]",
+            "node_name": "localhost",
+            "physical_optimization_nanos": 102404,
+            "plan": "ExchangeSinkExec[[_doc{f}#4131, message{f}#4129],false]\n\\_ProjectExec[[_doc{f}#4131, message{f}#4129]]\n  \\_FieldExtractExec[message{f}#4129]<[],[],[]>\n    \\_EsQueryExec[alias-test-both], indexMode[standard], [_doc{f}#4131], limit[1000], sort[[FieldSort[field=message{f}#4129, direction=ASC, nulls=LAST]]] estimatedRowSize[66] queryBuilderAndTags [[QueryBuilderAndTags[query=null, tags=[]]]]"
+          },
+          {
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "description": "node_reduce",
+            "node_name": "localhost",
+            "plan": "ExchangeSinkExec[[event_duration{f}#4128, message{f}#4129, status{f}#4130],false]\n\\_ProjectExec[[event_duration{f}#4128, message{f}#4129, status{f}#4130]]\n  \\_FieldExtractExec[event_duration{f}#4128, status{f}#4130]<[],[],[]>\n    \\_TopNExec[[Order[message{f}#4129,ASC,LAST]],1000[INTEGER],128]\n      \\_ExchangeSourceExec[[_doc{f}#4131, message{f}#4129],false]",
+            "reduction_nanos": 0
+          },
+          {
+            "cluster_name": "elasticsearch-x86-64-rest-test",
+            "description": "final",
+            "logical_optimization_nanos": 363328,
+            "node_name": "localhost",
+            "physical_optimization_nanos": 104917,
+            "plan": "OutputExec[org.elasticsearch.xpack.esql.plugin.ComputeService$$Lambda/0x00000000445e5000@5839f7c4]\n\\_ProjectExec[[message{f}#4129, event_duration{f}#4128, status{f}#4130]]\n  \\_TopNExec[[Order[message{f}#4129,ASC,LAST]],1000[INTEGER],108]\n    \\_ExchangeSourceExec[[event_duration{f}#4128, message{f}#4129, status{f}#4130],false]"
+          }
+        ],
+        "preanalysis": {
+          "start_millis": 1798368616716,
+          "stop_millis": 1798368616716,
+          "took_millis": 0,
+          "took_nanos": 28896
+        },
+        "query": {
+          "start_millis": 1798368616715,
+          "stop_millis": 1798368616725,
+          "took_millis": 10,
+          "took_nanos": 9583043
+        },
+        "unmapped_fields": "load",
+        "view_resolution": {
+          "start_millis": 1798368616716,
+          "stop_millis": 1798368616716,
+          "took_millis": 0,
+          "took_nanos": 302533
+        }
+      },
+      "read_nanos": 0,
+      "rows_emitted": 50,
+      "start_time_in_millis": 1798368616715,
+      "took": 9,
+      "values": [
+        [
+          "err",
+          300,
+          "red"
+        ],
+        [
+          "ok",
+          100,
+          "green"
+        ],
+        [
+          "partial1",
+          null,
+          null
+        ],
+        [
+          "partial2",
+          null,
+          null
+        ],
+        [
+          "warn",
+          200,
+          "yellow"
+        ]
+      ],
+      "values_loaded": 11
+    },
+    "statusCode": 200
+  }
+}
