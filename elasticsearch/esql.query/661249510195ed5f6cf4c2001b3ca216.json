@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "Full-text matching on an expanded child searches the child documents with the mapping of the field",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_normalized | NESTED_EXPAND items | WHERE MATCH(items.tag, \"ABC\") OR id == \"b\" | KEEP id, items.tag | SORT id, items.tag | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sun, 27 Dec 2026 11:13:05 GMT",
+      "took-nanos": "23457743",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "items.tag",
+          "type": "keyword"
+        }
+      ],
+      "completion_time_in_millis": 1798369985335,
+      "cpu_nanos": 2923790,
+      "documents_found": 2,
+      "driver_nanos": 2811202,
+      "expiration_time_in_millis": 1798801985316,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 29,
+      "search_cpu_nanos": 10757428,
+      "search_load_nanos": 13916008,
+      "search_peak_memory_bytes": 674203,
+      "search_waiting_nanos": 95328,
+      "start_time_in_millis": 1798369985312,
+      "took": 23,
+      "values": [
+        [
+          "a",
+          "abc"
+        ],
+        [
+          "b",
+          "other"
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}
