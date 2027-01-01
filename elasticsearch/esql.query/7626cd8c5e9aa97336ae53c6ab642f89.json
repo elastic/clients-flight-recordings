@@ -1,0 +1,100 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/319_unmapped_load_all_fillnull.yml",
+  "name": "FILLNULL ON * after a subquery next to a view",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "SET unmapped_fields=\"LOAD_ALL\"; FROM la_fill_src_view, (FROM la_fill_source METADATA _index | FILLNULL DEFAULT ON *) METADATA _index | KEEP * | EVAL x = other | SORT id, _index | LIMIT 10 | FILLNULL \"nothing\" ON *"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Fri, 01 Jan 2027 11:21:39 GMT",
+      "took-nanos": "18331800",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-b0884682cebc3841afb5f736abb4a7b21099175a \"SET unmapped_fields does not affect the contents of a view, so this field is null in its rows; to load it, the view definition must reference it under SET unmapped_fields=\\\"load\\\": [other] in view [la_fill_src_view]\", 299 Elasticsearch-9.7.0-b0884682cebc3841afb5f736abb4a7b21099175a \"Line 1:191: [FILLNULL] the fill value could not be applied to the following fields, which were left unchanged: [id]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "long"
+        },
+        {
+          "name": "_index",
+          "type": "keyword"
+        },
+        {
+          "name": "other",
+          "type": "keyword"
+        },
+        {
+          "name": "x",
+          "type": "keyword"
+        },
+        {
+          "name": "_unmapped_fields",
+          "type": "_source"
+        }
+      ],
+      "completion_time_in_millis": 1798802499196,
+      "cpu_nanos": 1942904,
+      "documents_found": 4,
+      "driver_nanos": 1784230,
+      "expiration_time_in_millis": 1799234499150,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 38,
+      "search_cpu_nanos": 3307150,
+      "search_load_nanos": 3779942,
+      "search_peak_memory_bytes": 18314,
+      "search_waiting_nanos": 267160,
+      "start_time_in_millis": 1798802499178,
+      "took": 18,
+      "values": [
+        [
+          1,
+          "la_fill_source",
+          "o",
+          "o",
+          {
+            "_unmapped_fields": "src",
+            "other": "o"
+          }
+        ],
+        [
+          1,
+          null,
+          "nothing",
+          "nothing",
+          null
+        ],
+        [
+          2,
+          "la_fill_source",
+          "p",
+          "p",
+          {
+            "other": "p"
+          }
+        ],
+        [
+          2,
+          null,
+          "nothing",
+          "nothing",
+          null
+        ]
+      ],
+      "values_loaded": 10
+    },
+    "statusCode": 200
+  }
+}
