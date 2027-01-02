@@ -1,0 +1,67 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "A cast of an expanded child after an earlier KEEP reads the converted column through the projection",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_keep_a, ne_keep_b | NESTED_EXPAND items | KEEP id, items.qty, items.price | CHANGE_POINT items.qty ON items.qty | EVAL p = TO_LONG(items.price) | KEEP id, p | SORT p | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 02 Jan 2027 11:12:10 GMT",
+      "took-nanos": "19731537",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-d760e7c2441480d49327c928514f0510b2c2edfe \"Line 1:85: evaluation of [CHANGE_POINT items.qty ON items.qty] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-d760e7c2441480d49327c928514f0510b2c2edfe \"Line 1:85: java.lang.IllegalArgumentException: not enough buckets to calculate change_point. Requires at least [22]; found [3]\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "p",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1798888330036,
+      "cpu_nanos": 5670616,
+      "documents_found": 2,
+      "driver_nanos": 5498616,
+      "expiration_time_in_millis": 1799320329911,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 40,
+      "search_cpu_nanos": 2650075,
+      "search_load_nanos": 3165868,
+      "search_peak_memory_bytes": 885928,
+      "search_waiting_nanos": 95316,
+      "start_time_in_millis": 1798888330017,
+      "took": 19,
+      "values": [
+        [
+          "a1",
+          1
+        ],
+        [
+          "a1",
+          2
+        ],
+        [
+          "b1",
+          30
+        ]
+      ],
+      "values_loaded": 3
+    },
+    "statusCode": 200
+  }
+}

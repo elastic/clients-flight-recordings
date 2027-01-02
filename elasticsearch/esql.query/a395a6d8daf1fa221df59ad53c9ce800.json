@@ -1,0 +1,62 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "A LIMIT after NESTED_EXPAND gives that many rows when pages are smaller than the objects",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "accept_pragma_risks": true,
+        "pragma": {
+          "page_size": 2
+        },
+        "query": "FROM nested_expand | WHERE id == \"3\" | NESTED_EXPAND items | KEEP id, items.sku | LIMIT 3 | STATS rows = COUNT(*), skus = COUNT_DISTINCT(items.sku)"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 02 Jan 2027 11:11:02 GMT",
+      "took-nanos": "16088901",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "rows",
+          "type": "long"
+        },
+        {
+          "name": "skus",
+          "type": "long"
+        }
+      ],
+      "completion_time_in_millis": 1798888262711,
+      "cpu_nanos": 1182025,
+      "documents_found": 1,
+      "driver_nanos": 1113746,
+      "expiration_time_in_millis": 1799320262651,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 21,
+      "search_cpu_nanos": 3195267,
+      "search_load_nanos": 3680053,
+      "search_peak_memory_bytes": 336058,
+      "search_waiting_nanos": 69507,
+      "start_time_in_millis": 1798888262695,
+      "took": 16,
+      "values": [
+        [
+          3,
+          3
+        ]
+      ],
+      "values_loaded": 0
+    },
+    "statusCode": 200
+  }
+}

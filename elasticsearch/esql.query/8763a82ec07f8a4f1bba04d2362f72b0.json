@@ -1,0 +1,58 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/295_nested_expand.yml",
+  "name": "Full-text matching on an expanded child is rejected after LIMIT or STATS and in a STATS filter, and allowed before them",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM ne_limits | NESTED_EXPAND items | WHERE MATCH(items.note, \"hello\") | SORT id | LIMIT 1 | KEEP id, items.note"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 02 Jan 2027 11:11:58 GMT",
+      "took-nanos": "10268229",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "items.note",
+          "type": "text"
+        }
+      ],
+      "completion_time_in_millis": 1798888318054,
+      "cpu_nanos": 1409312,
+      "documents_found": 2,
+      "driver_nanos": 1326502,
+      "expiration_time_in_millis": 1799320317899,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 21,
+      "search_cpu_nanos": 2699175,
+      "search_load_nanos": 3465036,
+      "search_peak_memory_bytes": 374387,
+      "search_waiting_nanos": 80219,
+      "start_time_in_millis": 1798888318044,
+      "took": 10,
+      "values": [
+        [
+          "a",
+          "hello world"
+        ]
+      ],
+      "values_loaded": 2
+    },
+    "statusCode": 200
+  }
+}

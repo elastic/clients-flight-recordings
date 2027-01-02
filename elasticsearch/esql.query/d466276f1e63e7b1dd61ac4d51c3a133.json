@@ -1,0 +1,79 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/308_nested_any_pushdown.yml",
+  "name": "a nested predicate in EVAL flags the parents that the same predicate in WHERE keeps",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "allow_partial_results": false,
+      "body": {
+        "query": "FROM na_push | EVAL h = NESTED_ANY(items.price > 10), s = NESTED_ANY(items.sku == \"pen\") | KEEP id, h, s | SORT id | LIMIT 10"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 02 Jan 2027 11:14:45 GMT",
+      "took-nanos": "8948057",
+      "transfer-encoding": "chunked",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "id",
+          "type": "keyword"
+        },
+        {
+          "name": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "s",
+          "type": "boolean"
+        }
+      ],
+      "completion_time_in_millis": 1798888485480,
+      "cpu_nanos": 1555605,
+      "documents_found": 4,
+      "driver_nanos": 1424499,
+      "expiration_time_in_millis": 1799320485446,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 40,
+      "search_cpu_nanos": 2908270,
+      "search_load_nanos": 3327072,
+      "search_peak_memory_bytes": 645275,
+      "search_waiting_nanos": 166365,
+      "start_time_in_millis": 1798888485472,
+      "took": 8,
+      "values": [
+        [
+          "a",
+          true,
+          true
+        ],
+        [
+          "b",
+          false,
+          false
+        ],
+        [
+          "c",
+          false,
+          false
+        ],
+        [
+          "d",
+          true,
+          false
+        ]
+      ],
+      "values_loaded": 4
+    },
+    "statusCode": 200
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "api": "esql.query",
+  "file": "/test/platinum/esql/100_bug_fix.yml",
+  "name": "Coalesce and to_ip functions",
+  "origin": "yaml",
+  "request": {
+    "args": {
+      "body": {
+        "query": "FROM test | sort emp_no | eval ip = to_ip(coalesce(ip1.keyword, \"255.255.255.255\")) | keep emp_no, ip"
+      }
+    }
+  },
+  "response": {
+    "headers": {
+      "content-type": "application/json",
+      "date": "Sat, 02 Jan 2027 11:02:28 GMT",
+      "took-nanos": "121001132",
+      "transfer-encoding": "chunked",
+      "warning": "299 Elasticsearch-9.7.0-d760e7c2441480d49327c928514f0510b2c2edfe \"No limit defined, adding default limit of [1000]\", 299 Elasticsearch-9.7.0-d760e7c2441480d49327c928514f0510b2c2edfe \"Line 1:37: evaluation of [to_ip(coalesce(ip1.keyword, \\\"255.255.255.255\\\"))] failed, treating result as null. Only first 20 failures recorded.\", 299 Elasticsearch-9.7.0-d760e7c2441480d49327c928514f0510b2c2edfe \"Line 1:37: java.lang.IllegalArgumentException: '127.0' is not an IP string literal.\"",
+      "x-elastic-product": "Elasticsearch"
+    },
+    "payload": {
+      "bytes_read": 0,
+      "columns": [
+        {
+          "name": "emp_no",
+          "type": "long"
+        },
+        {
+          "name": "ip",
+          "type": "ip"
+        }
+      ],
+      "completion_time_in_millis": 1798887748230,
+      "cpu_nanos": 18845699,
+      "documents_found": 2,
+      "driver_nanos": 25026067,
+      "expiration_time_in_millis": 1799319748151,
+      "is_partial": false,
+      "read_cpu_nanos": 0,
+      "read_nanos": 0,
+      "rows_emitted": 22,
+      "search_cpu_nanos": 38142642,
+      "search_load_nanos": 60163337,
+      "search_peak_memory_bytes": 329764,
+      "search_waiting_nanos": 204391,
+      "start_time_in_millis": 1798887748109,
+      "took": 121,
+      "values": [
+        [
+          10,
+          null
+        ],
+        [
+          20,
+          "255.255.255.255"
+        ]
+      ],
+      "values_loaded": 3
+    },
+    "statusCode": 200
+  }
+}
